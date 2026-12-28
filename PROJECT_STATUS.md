@@ -2,9 +2,10 @@
 
 ## 2026-12-27 — Phase 1: scaffold and design direction
 
-- Agreed: Astro static frontend, warm forest/gold/cream palette, inviting photo-led home page and Life at Weller section.
+- Agreed: Astro static frontend, royal purple/gold/cream palette, inviting photo-led home page and Life at Weller section.
 - Repository is public by owner's choice. Never store secrets or private church media here.
 - Initial scaffold includes responsive homepage prototype, accessible navigation, design tokens and local run instructions.
+- Palette revised at owner's request: royal purple #59328a, gold #d5aa59, cream #f8f5ec, and soft lavender #e7ddf2. Pending visual review.
 - Plain CSS for the first prototype to minimize dependencies; Tailwind can be added if useful.
 - Current WordPress site remains live; no deployment or migration yet.
 

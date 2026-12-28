@@ -1,19 +1,19 @@
  :root {
   color-scheme: light;
-  --forest: #24483d; --gold: #d5aa59; --cream: #f8f5ec;
-  --sage: #82a58b; --slate: #253039; --white: #fffdf8;
+  --royal-purple: #59328a; --gold: #d5aa59; --cream: #f8f5ec;
+  --lavender: #e7ddf2; --slate: #253039; --white: #fffdf8;
   font-family: system-ui, sans-serif; color: var(--slate); background: var(--cream);
   line-height: 1.6;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid #a34c19; outline-offset: 4px; }
+a:focus-visible { outline: 3px solid #59328a; outline-offset: 4px; }
 .skip { position: absolute; top: -100px; left: 1rem; padding: .75rem; background: white; z-index: 2; }
 .skip:focus { top: 1rem; }
 .wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
 .header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.5rem; flex-wrap: wrap; }
-.brand { display: flex; gap: .7rem; align-items: center; text-decoration: none; color: var(--forest); }
+.brand { display: flex; gap: .7rem; align-items: center; text-decoration: none; color: var(--royal-purple); }
 .brand-mark { font-size: 2rem; line-height: 1; }
 .brand strong, .brand small { display: block; }
 .brand small { font-size: .8rem; }
@@ -22,26 +22,28 @@ nav a { text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; }
 .hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: stretch; gap: 2rem; padding-block: 2rem 4rem; }
 .hero-copy { align-self: center; padding-block: 1rem; }
-.eyebrow { font-size: .8rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; color: var(--forest); }
-h1,h2,h3 { color: var(--forest); line-height: 1.12; margin: 0 0 1rem; }
+.eyebrow { font-size: .8rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; color: var(--royal-purple); }
+h1,h2,h3 { color: var(--royal-purple); line-height: 1.12; margin: 0 0 1rem; }
 h1,h2 { font-family: Georgia, serif; font-weight: 500; }
 h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); letter-spacing: -.045em; }
 h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -.035em; }
 h3 { font-size: 1.35rem; }
 .hero-copy > p:not(.eyebrow), .intro { font-size: 1.15rem; max-width: 36rem; }
-.button { display: inline-flex; gap: 1rem; align-items: center; margin-top: 1rem; background: var(--forest); color: white; padding: .85rem 1.3rem; border-radius: 2rem; text-decoration: none; font-weight: 650; }
+.button { display: inline-flex; gap: 1rem; align-items: center; margin-top: 1rem; background: var(--royal-purple); color: white; padding: .85rem 1.3rem; border-radius: 2rem; text-decoration: none; font-weight: 650; }
 .button:hover { text-decoration: underline; }
-.photo-placeholder { display: grid; place-items: center; text-align: center; padding: 1rem; background: #dce6d8; color: var(--forest); border-radius: 1rem; min-height: 13rem; }
+.photo-placeholder { display: grid; place-items: center; text-align: center; padding: 1rem; background: #e7ddf2; color: var(--royal-purple); border-radius: 1rem; min-height: 13rem; }
 .photo-placeholder span { font-size: .9rem; border: 1px dashed currentColor; border-radius: .5rem; padding: .7rem; }
-.hero-photo { min-height: 26rem; background: linear-gradient(145deg,#dce6d8,#b8cdbb); border-radius: 5rem 1rem 5rem 1rem; }
+.hero-photo { min-height: 26rem; background: linear-gradient(145deg,#dce6d8,#cbb8e3); border-radius: 5rem 1rem 5rem 1rem; }
 .life { padding-block: 2rem 5rem; }
 .stories { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2rem; }
 .story h3 { margin-top: 1rem; }
 .story p { margin-bottom: 0; }
 .gold { background: #f0dfb5; }
-.rose { background: #ead4ca; }
-.visit { background: var(--forest); color: white; padding-block: 4rem; }
+.plum { background: #efe1ed; }
+.lavender { background: var(--lavender); }
+.visit { background: var(--royal-purple); color: white; padding-block: 4rem; }
 .visit h2, .visit .eyebrow { color: white; }
+.visit a:focus-visible { outline-color: #fffdf8; }
 .light { background: var(--gold); color: var(--slate); }
 .footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem; font-size: .9rem; }
 @media(max-width: 760px) {
