@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const stories = [
+  { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'sage' },
+  { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold' },
+  { title: 'Serve with love', text: 'Make a difference in our community.', className: 'rose' },
+];
+---
+<BaseLayout>
+  <header class="header wrap">
+    <a class="brand" href="/" aria-label="Weller United Methodist Church home">
+      <span class="brand-mark" aria-hidden="true">✝</span>
+      <span><strong>Weller UMC</strong><small>Thurmont, Maryland</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#welcome">Welcome</a>
+      <a href="#life">Life at Weller</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="welcome" class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Faith · Fellowship · Family</p>
+        <h1>There's a place for you here.</h1>
+        <p>Come as you are. Grow in faith. Find your community at Weller United Methodist Church.</p>
+        <a class="button" href="#visit">Plan your visit <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="photo-placeholder hero-photo"><span>Approved Weller congregation photo</span></div>
+    </section>
+    <section id="life" class="life wrap">
+      <p class="eyebrow">Better together</p>
+      <h2>Life at Weller</h2>
+      <p class="intro">Faith is about more than Sunday mornings. It's about the people we share life with.</p>
+      <div class="stories">
+        {stories.map(story => (
+          <article class="story">
+            <div class:list={['photo-placeholder', story.className]}><span>Church photography to come</span></div>
+            <h3>{story.title}</h3>
+            <p>{story.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="visit" class="visit">
+      <div class="wrap">
+        <p class="eyebrow">You're welcome here</p>
+        <h2>Come visit Weller</h2>
+        <p>Explore our current worship schedule and church information while we build our new website.</p>
+        <a class="button light" href="https://wellerchurch.com/">Visit our current website <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>Weller United Methodist Church · Thurmont, Maryland</p><p>Design prototype — not the official live website.</p></footer>
+</BaseLayout>

@@ -1,0 +1,20 @@
+# Project status
+
+## 2026-12-27 — Phase 1: scaffold and design direction
+
+- Agreed: Astro static frontend, warm forest/gold/cream palette, inviting photo-led home page and Life at Weller section.
+- Repository is public by owner's choice. Never store secrets or private church media here.
+- Initial scaffold includes responsive homepage prototype, accessible navigation, design tokens and local run instructions.
+- Plain CSS for the first prototype to minimize dependencies; Tailwind can be added if useful.
+- Current WordPress site remains live; no deployment or migration yet.
+
+## Next steps
+
+- [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
+- [ ] Obtain approved church logo and photo samples; identify a dedicated approved Google Drive folder.
+- [ ] Confirm site content, service times, navigation and church leadership design feedback.
+- [ ] Add events, worship, ministries, galleries, contact and accessibility checks.
+- [ ] Evaluate WordPress content editing versus simpler CMS; integrate Google Drive/Calendar and videos.
+- [ ] Configure secret handling, test staging, verify redirects and launch only after approval.
+
+No API credentials, actual photographs, production deployment, or live WordPress changes in this phase.
