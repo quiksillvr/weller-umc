@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ChurchLogo from '../components/ChurchLogo.astro';
+import ChurchPhoto from '../components/ChurchPhoto.astro';
 const stories = [
-  { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender' },
-  { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold' },
-  { title: 'Serve with love', text: 'Make a difference in our community.', className: 'plum' },
+  { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender', file: 'worship.webp', alt: 'Worship at Weller' },
+  { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold', file: 'fellowship.webp', alt: 'Fellowship at Weller' },
+  { title: 'Serve with love', text: 'Make a difference in our community.', className: 'plum', file: 'outreach.webp', alt: 'Serving the community at Weller' },
 ];
 ---
 <BaseLayout>
   <header class="header wrap">
     <a class="brand" href="/" aria-label="Weller United Methodist Church home">
-      <span class="brand-mark" aria-hidden="true">✝</span>
+      <ChurchLogo />
       <span><strong>Weller UMC</strong><small>Thurmont, Maryland</small></span>
     </a>
     <nav aria-label="Main navigation">
@@ -26,7 +28,7 @@ const stories = [
         <p>Come as you are. Grow in faith. Find your community at Weller United Methodist Church.</p>
         <a class="button" href="#visit">Plan your visit <span aria-hidden="true">→</span></a>
       </div>
-      <div class="photo-placeholder hero-photo"><span>Approved Weller congregation photo</span></div>
+      <ChurchPhoto file="hero.webp" alt="The Weller church community" placeholder="Approved Weller congregation photo" className="hero-photo" featured />
     </section>
     <section id="life" class="life wrap">
       <p class="eyebrow">Better together</p>
@@ -35,7 +37,7 @@ const stories = [
       <div class="stories">
         {stories.map(story => (
           <article class="story">
-            <div class:list={['photo-placeholder', story.className]}><span>Church photography to come</span></div>
+            <ChurchPhoto file={story.file} alt={story.alt} placeholder="Church photography to come" className={story.className} />
             <h3>{story.title}</h3>
             <p>{story.text}</p>
           </article>
@@ -51,5 +53,5 @@ const stories = [
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><p>Weller United Methodist Church · Thurmont, Maryland</p><p>Design prototype — not the official live website.</p></footer>
+  <footer class="wrap footer"><div class="footer-brand"><ChurchLogo /><p>Weller United Methodist Church · Thurmont, Maryland</p></div><p>Design prototype — not the official live website.</p></footer>
 </BaseLayout>

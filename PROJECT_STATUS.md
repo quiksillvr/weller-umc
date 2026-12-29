@@ -5,9 +5,16 @@
 - Agreed: Astro static frontend, royal purple/gold/cream palette, inviting photo-led home page and Life at Weller section.
 - Repository is public by owner's choice. Never store secrets or private church media here.
 - Initial scaffold includes responsive homepage prototype, accessible navigation, design tokens and local run instructions.
-- Palette revised at owner's request: royal purple #59328a, gold #d5aa59, cream #f8f5ec, and soft lavender #e7ddf2. Pending visual review.
+- Palette revised at owner's request: royal purple #59328a, gold #d5aa59, cream #f8f5ec, and soft lavender #e7ddf2. Initial local layout and palette approved by owner.
 - Plain CSS for the first prototype to minimize dependencies; Tailwind can be added if useful.
 - Current WordPress site remains live; no deployment or migration yet.
+
+## 2026-12-28 — Phase 2: media preparation
+
+- Verified access to the church logo and separate website photo folders. The approved folders were empty when inspected.
+- Added reusable logo and photo components with local-media fallbacks; the original media stays outside the public repository.
+- No Drive IDs or credentials committed. The approved photo folder will be configured through private deployment settings when synchronization is implemented.
+- Still need local build verification, approved photo selections, image-specific alt text and automated sync.
 
 ## Next steps
 

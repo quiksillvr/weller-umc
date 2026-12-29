@@ -1,0 +1,23 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props {
+  file: string;
+  alt: string;
+  placeholder: string;
+  className?: string;
+  featured?: boolean;
+}
+const { file, alt, placeholder, className, featured = false } = Astro.props;
+const path = 'images/approved/' + file;
+const available = existsSync(join(process.cwd(), 'public', path));
+---
+{available ? (
+  <div class:list={['church-photo', className]}>
+    <img src={import.meta.env.BASE_URL + path} alt={alt}
+      loading={featured ? 'eager' : 'lazy'}
+      fetchpriority={featured ? 'high' : 'auto'} decoding="async" />
+  </div>
+) : (
+  <div class:list={['photo-placeholder', className]}><span>{placeholder}</span></div>
+)}

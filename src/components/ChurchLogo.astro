@@ -1,0 +1,11 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+const logo = 'images/approved/weller-logo.png';
+const available = existsSync(join(process.cwd(), 'public', logo));
+---
+{available ? (
+  <img class="church-logo" src={import.meta.env.BASE_URL + logo} alt="" width="150" height="150" />
+) : (
+  <span class="brand-mark" aria-hidden="true">✝</span>
+)}

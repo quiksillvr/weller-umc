@@ -5,3 +5,6 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Approved media is supplied locally or by a future deployment sync.
+/public/images/approved/

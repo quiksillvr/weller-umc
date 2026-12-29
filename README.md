@@ -19,4 +19,18 @@ Commit the generated package-lock.json after the first successful install to pin
 
 This is a public repository. Do not commit credentials, internal church records, unapproved photographs, or personal data. Photography placeholders are intentional. Use public-approved images only, with appropriate permission. Keep the current site live while developing. The prototype includes a noindex directive; that is not access control.
 
+## Local photo preview
+
+Create `public/images/approved/` and put approved media there. This directory is intentionally gitignored; the eventual build pipeline must populate it before building. Restart the dev server after adding files if needed.
+
+| File | Use |
+| --- | --- |
+| weller-logo.png | Header and footer |
+| hero.webp | Main welcome image |
+| worship.webp | Worship card |
+| fellowship.webp | Fellowship card |
+| outreach.webp | Outreach card |
+
+The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. Drive synchronization, multiple homepage photos and production hosting are not yet implemented.
+
 See PROJECT_STATUS.md for decisions and remaining work.
