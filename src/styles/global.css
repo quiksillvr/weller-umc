@@ -77,7 +77,7 @@ h3 { font-size: 1.35rem; }
 /* Homepage photo slideshow */
 .hero-slideshow { position: relative; min-width: 0; min-height: 26rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .65rem; }
 .slideshow-frame { position: relative; overflow: hidden; height: 100%; min-height: 26rem; }
-.slideshow-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slideshow-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .slideshow-image[hidden], .slideshow-controls[hidden] { display: none; }
 .slideshow-controls { display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap; }
 .slideshow-controls button { background: var(--royal-purple); color: white; border: 1px solid var(--royal-purple); border-radius: 2rem; min-width: 44px; min-height: 44px; padding: .25rem .8rem; cursor: pointer; font: inherit; font-weight: 650; }

@@ -10,7 +10,6 @@ const names = existsSync(folder)
       .filter(entry => entry.isFile() && /\.(webp|jpe?g|png|avif)$/i.test(entry.name))
       .map(entry => entry.name)
       .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
-      .slice(0, 12)
   : [];
 const photos = names.map(name => ({
   src: import.meta.env.BASE_URL + 'images/approved/homepage/' + encodeURIComponent(name),

@@ -28,6 +28,12 @@
 - Automatic playback is opt-in; navigation, focus, pointer entry, page visibility and reduced-motion changes stop playback. Controls require JavaScript, but the first photo is visible without it.
 - Header location alignment confirmed by owner. Slideshow pending local testing with real photographs; Drive synchronization remains separate work.
 
+## Homepage photo import
+
+- Downloaded and prepared 27 owner-selected images from the approved Homepage Drive folder; converted to optimized WebP, preserved numeric order, removed metadata and added descriptive filenames. The GIF was converted to a still image.
+- Removed the 12-image cap and adjusted slideshow sizing to contain entire photos rather than crop them. Photo package supplied separately, outside Git; local extraction and visual/build testing pending.
+- Direct automated Drive synchronization remains planned.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
