@@ -16,6 +16,12 @@
 - No Drive IDs or credentials committed. The approved photo folder will be configured through private deployment settings when synchronization is implemented.
 - Still need local build verification, approved photo selections, image-specific alt text and automated sync.
 
+## Branding update
+
+- Website owner approved the local preview of the Faithful Refresh logo (concept 1); formal church leadership approval remains pending.
+- Header prefers the horizontal SVG wordmark; footer prefers the full SVG logo; PNG and original emblem fallbacks retained. Browser favicon and optional Apple touch icon wired up.
+- Brand files supplied locally under public/images/approved/; no image binaries added to Git. Local build and responsive visual checks pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

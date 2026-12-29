@@ -1,5 +1,10 @@
 ---
 import '../styles/global.css';
+import { approvedMedia } from '../services/approvedMedia';
+const faviconSvg = approvedMedia('favicon.svg');
+const faviconPng = approvedMedia('favicon.png');
+const faviconIco = approvedMedia('favicon.ico');
+const appleIcon = approvedMedia('apple-touch-icon.png');
 const { title = 'Weller United Methodist Church' } = Astro.props;
 ---
 <!doctype html>
@@ -9,6 +14,10 @@ const { title = 'Weller United Methodist Church' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content="A welcoming church community in Thurmont, Maryland." />
+    {faviconIco && <link rel="icon" type="image/x-icon" href={faviconIco} />}
+    {faviconPng && <link rel="icon" type="image/png" href={faviconPng} />}
+    {faviconSvg && <link rel="icon" type="image/svg+xml" href={faviconSvg} />}
+    {appleIcon && <link rel="apple-touch-icon" href={appleIcon} />}
     <title>{title}</title>
   </head>
   <body>

@@ -1,11 +1,31 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-const logo = 'images/approved/weller-logo.png';
-const available = existsSync(join(process.cwd(), 'public', logo));
+import { approvedMedia } from '../services/approvedMedia';
+interface Props {
+  variant?: 'header' | 'footer' | 'emblem';
+}
+const { variant = 'emblem' } = Astro.props;
+const horizontal = variant === 'header' ? approvedMedia('weller-horizontal-logo.svg', 'weller-horizontal-logo.png') : undefined;
+const full = variant === 'footer' ? approvedMedia('weller-full-logo.svg', 'weller-full-logo.png') : undefined;
+const emblem = approvedMedia('weller-emblem.svg', 'weller-emblem.png', 'weller-logo.png');
 ---
-{available ? (
-  <img class="church-logo" src={import.meta.env.BASE_URL + logo} alt="" width="150" height="150" />
+{horizontal ? (
+  <span class="header-logo-lockup">
+    <img class="church-logo-horizontal" src={horizontal} alt="" />
+    <small>Thurmont, Maryland</small>
+  </span>
+) : full ? (
+  <div class="footer-logo-lockup">
+    <img class="church-logo-full" src={full} alt="Weller United Methodist Church" />
+    <small>Thurmont, Maryland</small>
+  </div>
 ) : (
-  <span class="brand-mark" aria-hidden="true">✝</span>
+  <>
+    {emblem ? (
+      <img class="church-logo" src={emblem} alt="" width="74" height="74" />
+    ) : (
+      <span class="brand-mark" aria-hidden="true">✝</span>
+    )}
+    {variant === 'header' && <span><strong>Weller UMC</strong><small>Thurmont, Maryland</small></span>}
+    {variant === 'footer' && <p>Weller United Methodist Church · Thurmont, Maryland</p>}
+  </>
 )}

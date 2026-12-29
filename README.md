@@ -25,12 +25,16 @@ Create `public/images/approved/` and put approved media there. This directory is
 
 | File | Use |
 | --- | --- |
-| weller-logo.png | Header and footer |
+| weller-horizontal-logo.svg (or .png) | Header wordmark |
+| weller-full-logo.svg (or .png) | Footer lockup |
+| weller-emblem.svg (or .png), weller-logo.png | Fallback emblem |
+| favicon.svg, favicon.png, favicon.ico | Browser tab icon |
+| apple-touch-icon.png | iOS home screen icon (optional) |
 | hero.webp | Main welcome image |
 | worship.webp | Worship card |
 | fellowship.webp | Fellowship card |
 | outreach.webp | Outreach card |
 
-The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. Drive synchronization, multiple homepage photos and production hosting are not yet implemented.
+Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. Drive synchronization, multiple homepage photos and production hosting are not yet implemented.
 
 See PROJECT_STATUS.md for decisions and remaining work.
