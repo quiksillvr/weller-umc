@@ -73,3 +73,16 @@ h3 { font-size: 1.35rem; }
 @media (max-width: 760px) {
   .header-logo-lockup { width: min(270px, 100%); }
 }
+
+/* Homepage photo slideshow */
+.hero-slideshow { position: relative; min-width: 0; min-height: 26rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .65rem; }
+.slideshow-frame { position: relative; overflow: hidden; height: 100%; min-height: 26rem; }
+.slideshow-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slideshow-image[hidden], .slideshow-controls[hidden] { display: none; }
+.slideshow-controls { display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.slideshow-controls button { background: var(--royal-purple); color: white; border: 1px solid var(--royal-purple); border-radius: 2rem; min-width: 44px; min-height: 44px; padding: .25rem .8rem; cursor: pointer; font: inherit; font-weight: 650; }
+.slideshow-controls button:hover { background: var(--gold); color: var(--slate); }
+.slideshow-controls button:focus-visible { outline: 3px solid var(--royal-purple); outline-offset: 3px; }
+.slideshow-controls button[data-prev], .slideshow-controls button[data-next] { font-size: 1.65rem; line-height: 1; }
+.slideshow-count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--royal-purple); min-width: 3.5rem; text-align: center; }
+@media(max-width: 760px) { .hero-slideshow, .slideshow-frame { min-height: 18rem; } }

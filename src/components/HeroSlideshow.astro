@@ -1,0 +1,89 @@
+---
+import { readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { approvedMedia } from '../services/approvedMedia';
+import ChurchPhoto from './ChurchPhoto.astro';
+
+const folder = join(process.cwd(), 'public', 'images', 'approved', 'homepage');
+const names = existsSync(folder)
+  ? readdirSync(folder, { withFileTypes: true })
+      .filter(entry => entry.isFile() && /\.(webp|jpe?g|png|avif)$/i.test(entry.name))
+      .map(entry => entry.name)
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+      .slice(0, 12)
+  : [];
+const photos = names.map(name => ({
+  src: import.meta.env.BASE_URL + 'images/approved/homepage/' + encodeURIComponent(name),
+  alt: name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim() || 'Life at Weller',
+}));
+const legacy = approvedMedia('hero.webp');
+if (!photos.length && legacy) photos.push({ src: legacy, alt: 'The Weller church community' });
+---
+{photos.length ? (
+  <div class="hero-slideshow" data-hero-slideshow role="region" aria-label="Life at Weller photographs">
+    <div class="hero-photo slideshow-frame">
+      {photos.map((photo, index) => (
+        <img class="slideshow-image" src={photo.src} alt={photo.alt}
+          loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'}
+          decoding="async" hidden={index !== 0} />
+      ))}
+    </div>
+    {photos.length > 1 && (
+      <div class="slideshow-controls" hidden>
+        <button type="button" data-prev aria-label="Previous photograph">‹</button>
+        <span class="slideshow-count" data-count aria-live="polite">1 / {photos.length}</span>
+        <button type="button" data-next aria-label="Next photograph">›</button>
+        <button type="button" class="slideshow-play" data-play aria-label="Start automatic slideshow">Play</button>
+      </div>
+    )}
+  </div>
+) : (
+  <ChurchPhoto file="hero.webp" alt="The Weller church community" placeholder="Approved Weller congregation photo" className="hero-photo" featured />
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-slideshow]').forEach(root => {
+    const images = Array.from(root.querySelectorAll<HTMLImageElement>('.slideshow-image'));
+    const controls = root.querySelector<HTMLElement>('.slideshow-controls');
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const play = root.querySelector<HTMLButtonElement>('[data-play]');
+    if (images.length < 2 || !controls || !count || !play) return;
+    let index = 0;
+    let timer: number | undefined;
+    let playing = false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function show(next: number) {
+      index = (next + images.length) % images.length;
+      images.forEach((image, i) => { image.hidden = i !== index; });
+      if (count) count.textContent = (index + 1) + ' / ' + images.length;
+    }
+    function stop() {
+      window.clearInterval(timer);
+      timer = undefined;
+      playing = false;
+      if (play) {
+        play.textContent = 'Play';
+        play.setAttribute('aria-label', 'Start automatic slideshow');
+      }
+      if (count) count.setAttribute('aria-live', 'polite');
+    }
+    function start() {
+      stop();
+      playing = true;
+      if (play) {
+        play.textContent = 'Pause';
+        play.setAttribute('aria-label', 'Pause automatic slideshow');
+      }
+      if (count) count.setAttribute('aria-live', 'off');
+      timer = window.setInterval(() => show(index + 1), 7000);
+    }
+    root.querySelector('[data-prev]')?.addEventListener('click', () => { stop(); show(index - 1); });
+    root.querySelector('[data-next]')?.addEventListener('click', () => { stop(); show(index + 1); });
+    root.addEventListener('focusin', stop);
+    root.addEventListener('pointerenter', stop);
+    play.addEventListener('click', () => { if (playing) stop(); else start(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    motion.addEventListener('change', event => { if (event.matches) stop(); });
+    controls.hidden = false;
+    // Manual by default: visitors can opt into motion.
+  });
+</script>

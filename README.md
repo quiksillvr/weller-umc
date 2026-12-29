@@ -30,11 +30,12 @@ Create `public/images/approved/` and put approved media there. This directory is
 | weller-emblem.svg (or .png), weller-logo.png | Fallback emblem |
 | favicon.svg, favicon.png, favicon.ico | Browser tab icon |
 | apple-touch-icon.png | iOS home screen icon (optional) |
-| hero.webp | Main welcome image |
+| homepage/01-congregation.jpg, homepage/02-church-picnic.webp, etc. | Homepage slideshow (JPG, PNG, WebP or AVIF) |
+| hero.webp | Single welcome image fallback |
 | worship.webp | Worship card |
 | fellowship.webp | Fellowship card |
 | outreach.webp | Outreach card |
 
-Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. Drive synchronization, multiple homepage photos and production hosting are not yet implemented.
+Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. The homepage slideshow discovers up to 12 images directly inside `public/images/approved/homepage/` at render/build time, ordered by filename. Use descriptive names (e.g. `01-congregation-in-sanctuary.jpg`) because the prototype uses them as alt text; review them for accuracy. One image displays without controls; two or more enable previous, next and optional automatic playback. Restart the dev server after adding photos if necessary. Google Drive synchronization and production hosting are not yet implemented.
 
 See PROJECT_STATUS.md for decisions and remaining work.

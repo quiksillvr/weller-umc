@@ -22,6 +22,12 @@
 - Header prefers the horizontal SVG wordmark; footer prefers the full SVG logo; PNG and original emblem fallbacks retained. Browser favicon and optional Apple touch icon wired up.
 - Brand files supplied locally under public/images/approved/; no image binaries added to Git. Local build and responsive visual checks pending.
 
+## Homepage slideshow
+
+- Added a reusable hero slideshow that discovers approved local images, supports manual navigation and optional seven-second rotation, and preserves the single-image/empty-folder fallback.
+- Automatic playback is opt-in; navigation, focus, pointer entry, page visibility and reduced-motion changes stop playback. Controls require JavaScript, but the first photo is visible without it.
+- Header location alignment confirmed by owner. Slideshow pending local testing with real photographs; Drive synchronization remains separate work.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
