@@ -86,3 +86,41 @@ h3 { font-size: 1.35rem; }
 .slideshow-controls button[data-prev], .slideshow-controls button[data-next] { font-size: 1.65rem; line-height: 1; }
 .slideshow-count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--royal-purple); min-width: 3.5rem; text-align: center; }
 @media(max-width: 760px) { .hero-slideshow, .slideshow-frame { min-height: 18rem; } }
+
+/* Life at Weller: three naturally ordered featured photographs per card. */
+.story > .church-photo, .story > .photo-placeholder {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  width: 100%;
+}
+.mini-slide { opacity: 0; transition: opacity .8s ease-in-out; }
+.mini-slide.is-current { opacity: 1; z-index: 1; }
+.mini-controls {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  display: flex;
+  gap: .35rem;
+  z-index: 2;
+}
+.mini-controls[hidden] { display: none; }
+.mini-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: var(--royal-purple);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.mini-controls button[data-mini-next] { font-size: 1.6rem; }
+.mini-controls button:hover { background: var(--gold); color: var(--slate); }
+.mini-controls button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mini-slide { transition: none; }
+}

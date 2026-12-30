@@ -46,7 +46,9 @@
 
 - Worship folder now contains 23 supported images and one MP4; the video is intentionally not included in image synchronization.
 - Generalized the existing sync for optional Worship, Fellowship and Outreach collections. Each has its own manifest and optimized assets; the first naturally sorted image populates its homepage card. Existing homepage sync and manual card fallbacks are retained.
-- Local multi-collection sync and Astro rendering test pending. Dedicated gallery pages and video integration remain planned.
+- Owner verified Worship sync (23 images) and homepage card rendering. Fellowship and Outreach still pending. Dedicated gallery pages and video integration remain planned.
+
+- Added miniature card slideshows using the first three images in natural filename order, with staggered autoplay, pause/next controls and reduced-motion support. Local visual/build verification pending.
 
 ## Next steps
 
