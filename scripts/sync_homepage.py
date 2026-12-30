@@ -20,6 +20,7 @@ import uuid
 import warnings
 
 from PIL import Image, ImageOps
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://www.googleapis.com/drive/v3/files"
@@ -243,10 +244,12 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="List photos without writing files.")
     parser.add_argument("--allow-empty", action="store_true", help="Allow an intentionally empty folder to clear the slideshow.")
     args = parser.parse_args()
+    # Host-injected environment variables take precedence over local config.
+    load_dotenv(dotenv_path=ROOT / ".env", override=False, interpolate=False)
     key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
     folder = os.environ.get("GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID", "").strip()
     if not key or not folder:
-        parser.error("Set GOOGLE_DRIVE_API_KEY and GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID first.")
+        parser.error("Set GOOGLE_DRIVE_API_KEY and GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID in .env or the environment first.")
     try:
         sync(DriveClient(key), folder, dry_run=args.dry_run, allow_empty=args.allow_empty)
     except Exception as exc:

@@ -48,15 +48,18 @@ On Ubuntu, from the project root:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-sync.txt
-read -rsp "Drive API key: " GOOGLE_DRIVE_API_KEY; echo
-export GOOGLE_DRIVE_API_KEY
-export GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID="YOUR_APPROVED_HOMEPAGE_FOLDER_ID"
+
+# First-time setup only: do not overwrite an existing .env.
+if [ ! -e .env ]; then cp .env.example .env; fi
+chmod 600 .env
+nano .env # Fill in the API key and approved Homepage folder ID.
+
 npm run sync:drive -- --dry-run
 npm run sync:drive
 npm run build
 ```
 
-Do not commit the API key, folder configuration, photos or backups. Shell variables are read directly (the example .env file is not automatically loaded). For future unattended deployment, configure the key and folder ID as host secrets, run the sync before the static build, and only publish if both succeed.
+Do not commit the API key, folder configuration, photos or backups. The sync loads the project-root .env automatically, without overriding environment variables supplied by the shell or hosting platform. The file is gitignored and plaintext; restrict its permissions to 600. Never place credentials in public/ or use a PUBLIC_ variable name. For future unattended deployment, configure the key and folder ID as host secrets, run the sync before the static build, and only publish if both succeed.
 
 The sync lists all direct children with pagination, supports JPEG, PNG, WebP, AVIF and GIF, and orders photos naturally by filename. It creates metadata-free WebP copies up to 1800 pixels without cropping, preserves original Drive files, reuses unchanged optimized copies, and removes deleted images from the local managed folder after a successful sync. GIFs are converted to their first frame. Drive file descriptions are used as alt text; descriptive filenames or a generic church-photo label are fallbacks. Review these descriptions before launch.
 

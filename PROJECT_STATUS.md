@@ -39,7 +39,8 @@
 - Added Python/Pillow read-only sync for the approved link-shared Homepage folder with API-key authentication, dry run, pagination, numeric sorting, image optimization and metadata removal.
 - Successful sync mirrors changes, caches unchanged optimized copies via a manifest, retains a backup of the original manual import, and leaves the last good collection intact on failures.
 - Hero reads manifest alt text and respects an intentionally cleared slideshow. No photos, folder IDs or keys committed.
-- Pending: Google Cloud API key creation, local dry run, real API download and Astro build validation; future hosting schedule and deploy secrets.
+- Owner verified API configuration, dry run, initial download of 27 images, removal and re-addition, cache reuse, recovery from HTTP 403 and slideshow appearance. Lockfile pushed successfully. Production build status not independently verified.
+- 2026-12-30: Added automatic local .env loading via python-dotenv, preserving host environment precedence. Fresh-terminal test pending. Future hosting schedule and deploy secrets remain planned.
 
 ## Next steps
 
