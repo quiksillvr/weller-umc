@@ -37,7 +37,7 @@ class DriveClient:
     def __init__(self, key):
         self.key = key
 
-    def get(self, file_id="", *, binary=False, **params):
+    def get(self, file_id="", *, binary=False, operation="Drive request", **params):
         url = API + ("/" + file_id if file_id else "") + "?" + urlencode(params)
         # API key is sent only to Google, not in URLs or logs.
         request = Request(url, headers={"X-Goog-Api-Key": self.key})
@@ -49,11 +49,30 @@ class DriveClient:
                         raise SyncError("Drive response exceeds the 60 MiB limit.")
                     return data if binary else json.loads(data)
             except HTTPError as exc:
-                if exc.code not in (429, 500, 502, 503, 504) or attempt == 3:
-                    raise SyncError(
-                        f"Google Drive returned HTTP {exc.code}. "
-                        "Check the API key, Drive API enablement, quota and folder sharing."
-                    ) from None
+                try:
+                    error = json.loads(exc.read(65536)).get("error", {})
+                    reasons = [entry.get("reason") for entry in
+                               error.get("errors", []) + error.get("details", [])
+                               if isinstance(entry, dict)]
+                    reasons = [r for r in reasons if isinstance(r, str)
+                               and re.fullmatch(r"[A-Za-z0-9_]{1,100}", r)]
+                    message = " ".join(str(error.get("message", "")).split())[:500]
+                except (ValueError, TypeError, AttributeError, OSError):
+                    reasons, message = [], ""
+                retryable = exc.code in (429, 500, 502, 503, 504) or (
+                    exc.code == 403 and any(r in (
+                        "rateLimitExceeded", "userRateLimitExceeded", "RATE_LIMIT_EXCEEDED"
+                    ) for r in reasons)
+                )
+                detail = f"{operation}: HTTP {exc.code}"
+                if reasons:
+                    detail += " [" + ", ".join(dict.fromkeys(reasons)) + "]"
+                if message:
+                    detail += " — " + message.replace(self.key, "[redacted]")
+                if not retryable or attempt == 3:
+                    raise SyncError(detail) from None
+                print(f"{operation}: HTTP {exc.code}; transient error, retrying.",
+                      file=sys.stderr)
             except (URLError, TimeoutError, OSError):
                 if attempt == 3:
                     raise SyncError("Could not reach Google Drive after retries.") from None
@@ -61,7 +80,7 @@ class DriveClient:
         raise SyncError("Google Drive request failed.")
 
     def list_images(self, folder_id):
-        folder = self.get(folder_id, fields="id,mimeType,trashed", supportsAllDrives="true")
+        folder = self.get(folder_id, operation="Check Homepage folder", fields="id,mimeType,trashed", supportsAllDrives="true")
         if folder.get("mimeType") != "application/vnd.google-apps.folder" or folder.get("trashed"):
             raise SyncError("The configured Drive ID is not an active folder.")
         params = {
@@ -73,7 +92,7 @@ class DriveClient:
         }
         files = []
         while True:
-            page = self.get(**params)
+            page = self.get(operation="List Homepage photographs", **params)
             if page.get("incompleteSearch"):
                 raise SyncError("Drive returned an incomplete listing; existing photos retained.")
             files.extend(f for f in page.get("files", []) if f.get("mimeType") in FORMATS)
@@ -84,7 +103,8 @@ class DriveClient:
     def download(self, item):
         if int(item.get("size") or 0) > MAX_BYTES:
             raise SyncError(f"Image exceeds the 60 MiB limit: {item['name']!r}")
-        data = self.get(item["id"], binary=True, alt="media", supportsAllDrives="true")
+        data = self.get(item["id"], binary=True, operation=f"Download {item['name']!r}",
+                        alt="media", supportsAllDrives="true")
         if item.get("size") and len(data) != int(item["size"]):
             raise SyncError(f"Downloaded size does not match Drive: {item['name']!r}")
         if item.get("md5Checksum") and hashlib.md5(data).hexdigest() != item["md5Checksum"]:
