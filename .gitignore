@@ -8,3 +8,9 @@ dist/
 
 # Approved media is supplied locally or by a future deployment sync.
 /public/images/approved/
+
+# Local image synchronization, backups and Python environment.
+/.cache/
+/.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,2 @@
+# Install in a dedicated virtual environment.
+Pillow>=12

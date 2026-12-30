@@ -36,6 +36,30 @@ Create `public/images/approved/` and put approved media there. This directory is
 | fellowship.webp | Fellowship card |
 | outreach.webp | Outreach card |
 
-Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. The homepage slideshow discovers all supported images directly inside `public/images/approved/homepage/` at render/build time, ordered by filename. Use descriptive names (e.g. `01-congregation-in-sanctuary.jpg`) because the prototype uses them as alt text; review them for accuracy. One image displays without controls; two or more enable previous, next and optional automatic playback. Restart the dev server after adding photos if necessary. For the initial 27-photo collection, extract the prepared homepage ZIP into `public/images/approved/`. The image files remain gitignored. Google Drive synchronization and production hosting are not yet implemented.
+Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. The homepage slideshow discovers all supported images directly inside `public/images/approved/homepage/` at render/build time, ordered by filename. Use descriptive names (e.g. `01-congregation-in-sanctuary.jpg`) because the prototype uses them as alt text; review them for accuracy. One image displays without controls; two or more enable previous, next and optional automatic playback. Restart the dev server after adding photos if necessary. For the initial 27-photo collection, extract the prepared homepage ZIP into `public/images/approved/`. The image files remain gitignored. The manual import remains a fallback until the first successful sync. Production hosting is not yet configured.
+
+## Google Drive homepage sync
+
+The script mirrors only the explicitly selected, link-shared Homepage folder. It never writes to Drive. Create a Google Cloud project, enable the Google Drive API, and create an API key restricted to the Google Drive API. The folder and its children must be readable without a user login; for private folders, a different OAuth/service-account setup would be required.
+
+On Ubuntu, from the project root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-sync.txt
+read -rsp "Drive API key: " GOOGLE_DRIVE_API_KEY; echo
+export GOOGLE_DRIVE_API_KEY
+export GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID="YOUR_APPROVED_HOMEPAGE_FOLDER_ID"
+npm run sync:drive -- --dry-run
+npm run sync:drive
+npm run build
+```
+
+Do not commit the API key, folder configuration, photos or backups. Shell variables are read directly (the example .env file is not automatically loaded). For future unattended deployment, configure the key and folder ID as host secrets, run the sync before the static build, and only publish if both succeed.
+
+The sync lists all direct children with pagination, supports JPEG, PNG, WebP, AVIF and GIF, and orders photos naturally by filename. It creates metadata-free WebP copies up to 1800 pixels without cropping, preserves original Drive files, reuses unchanged optimized copies, and removes deleted images from the local managed folder after a successful sync. GIFs are converted to their first frame. Drive file descriptions are used as alt text; descriptive filenames or a generic church-photo label are fallbacks. Review these descriptions before launch.
+
+The first successful sync saves the previous manual homepage folder under gitignored .cache/weller-drive/. A failed download or conversion leaves existing media untouched. An unexpectedly empty source is rejected; pass --allow-empty only to intentionally clear the slideshow. No automatic schedule or hosting deployment is configured yet. Restart Astro after syncing for local preview.
 
 See PROJECT_STATUS.md for decisions and remaining work.

@@ -1,5 +1,5 @@
 ---
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { approvedMedia } from '../services/approvedMedia';
 import ChurchPhoto from './ChurchPhoto.astro';
@@ -11,12 +11,25 @@ const names = existsSync(folder)
       .map(entry => entry.name)
       .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
   : [];
-const photos = names.map(name => ({
+const manifestPath = join(folder, 'manifest.json');
+const synced = existsSync(manifestPath);
+const manifest = synced ? JSON.parse(readFileSync(manifestPath, 'utf8')) : undefined;
+if (synced && (manifest?.version !== 1 || !Array.isArray(manifest.photos))) {
+  throw new Error('Invalid homepage sync manifest');
+}
+const photos: {src: string; alt: string}[] = synced
+  ? manifest.photos.map((photo: {file: string; alt: string}) => {
+      if (!/^[a-z0-9-]+\.webp$/.test(photo.file) || !existsSync(join(folder, photo.file)) || typeof photo.alt !== 'string') {
+        throw new Error('Invalid or missing synchronized homepage photo');
+      }
+      return { src: import.meta.env.BASE_URL + 'images/approved/homepage/' + encodeURIComponent(photo.file), alt: photo.alt };
+    })
+  : names.map(name => ({
   src: import.meta.env.BASE_URL + 'images/approved/homepage/' + encodeURIComponent(name),
   alt: name.replace(/\.[^.]+$/, '').replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim() || 'Life at Weller',
 }));
 const legacy = approvedMedia('hero.webp');
-if (!photos.length && legacy) photos.push({ src: legacy, alt: 'The Weller church community' });
+if (!synced && !photos.length && legacy) photos.push({ src: legacy, alt: 'The Weller church community' });
 ---
 {photos.length ? (
   <div class="hero-slideshow" data-hero-slideshow role="region" aria-label="Life at Weller photographs">
@@ -36,6 +49,8 @@ if (!photos.length && legacy) photos.push({ src: legacy, alt: 'The Weller church
       </div>
     )}
   </div>
+) : synced ? (
+  <div class="photo-placeholder hero-photo"><span>Church photography to come</span></div>
 ) : (
   <ChurchPhoto file="hero.webp" alt="The Weller church community" placeholder="Approved Weller congregation photo" className="hero-photo" featured />
 )}

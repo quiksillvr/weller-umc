@@ -34,6 +34,13 @@
 - Removed the 12-image cap and adjusted slideshow sizing to contain entire photos rather than crop them. Photo package supplied separately, outside Git; local extraction and visual/build testing pending.
 - Direct automated Drive synchronization remains planned.
 
+## Google Drive sync (2026-12-29)
+
+- Added Python/Pillow read-only sync for the approved link-shared Homepage folder with API-key authentication, dry run, pagination, numeric sorting, image optimization and metadata removal.
+- Successful sync mirrors changes, caches unchanged optimized copies via a manifest, retains a backup of the original manual import, and leaves the last good collection intact on failures.
+- Hero reads manifest alt text and respects an intentionally cleared slideshow. No photos, folder IDs or keys committed.
+- Pending: Google Cloud API key creation, local dry run, real API download and Astro build validation; future hosting schedule and deploy secrets.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
