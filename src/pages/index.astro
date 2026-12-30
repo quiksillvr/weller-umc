@@ -4,9 +4,9 @@ import ChurchLogo from '../components/ChurchLogo.astro';
 import ChurchPhoto from '../components/ChurchPhoto.astro';
 import HeroSlideshow from '../components/HeroSlideshow.astro';
 const stories = [
-  { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender', file: 'worship.webp', alt: 'Worship at Weller' },
-  { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold', file: 'fellowship.webp', alt: 'Fellowship at Weller' },
-  { title: 'Serve with love', text: 'Make a difference in our community.', className: 'plum', file: 'outreach.webp', alt: 'Serving the community at Weller' },
+  { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender', file: 'worship.webp', collection: 'worship' as const, alt: 'Worship at Weller' },
+  { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold', file: 'fellowship.webp', collection: 'fellowship' as const, alt: 'Fellowship at Weller' },
+  { title: 'Serve with love', text: 'Make a difference in our community.', className: 'plum', file: 'outreach.webp', collection: 'outreach' as const, alt: 'Serving the community at Weller' },
 ];
 ---
 <BaseLayout>
@@ -37,7 +37,7 @@ const stories = [
       <div class="stories">
         {stories.map(story => (
           <article class="story">
-            <ChurchPhoto file={story.file} alt={story.alt} placeholder="Church photography to come" className={story.className} />
+            <ChurchPhoto file={story.file} collection={story.collection} alt={story.alt} placeholder="Church photography to come" className={story.className} />
             <h3>{story.title}</h3>
             <p>{story.text}</p>
           </article>

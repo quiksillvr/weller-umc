@@ -40,7 +40,13 @@
 - Successful sync mirrors changes, caches unchanged optimized copies via a manifest, retains a backup of the original manual import, and leaves the last good collection intact on failures.
 - Hero reads manifest alt text and respects an intentionally cleared slideshow. No photos, folder IDs or keys committed.
 - Owner verified API configuration, dry run, initial download of 27 images, removal and re-addition, cache reuse, recovery from HTTP 403 and slideshow appearance. Lockfile pushed successfully. Production build status not independently verified.
-- 2026-12-30: Added automatic local .env loading via python-dotenv, preserving host environment precedence. Fresh-terminal test pending. Future hosting schedule and deploy secrets remain planned.
+- 2026-12-30: Added automatic local .env loading via python-dotenv, preserving host environment precedence. Owner verified automatic .env loading with the previously exported variables unset. Future hosting schedule and deploy secrets remain planned.
+
+## Life at Weller photos (2026-12-30)
+
+- Worship folder now contains 23 supported images and one MP4; the video is intentionally not included in image synchronization.
+- Generalized the existing sync for optional Worship, Fellowship and Outreach collections. Each has its own manifest and optimized assets; the first naturally sorted image populates its homepage card. Existing homepage sync and manual card fallbacks are retained.
+- Local multi-collection sync and Astro rendering test pending. Dedicated gallery pages and video integration remain planned.
 
 ## Next steps
 

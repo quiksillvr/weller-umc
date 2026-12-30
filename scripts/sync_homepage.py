@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mirror the explicitly approved, link-shared Drive Homepage folder locally."""
+"""Mirror explicitly approved, link-shared Drive photo folders locally."""
 import argparse
 import fcntl
 import hashlib
@@ -27,6 +27,7 @@ API = "https://www.googleapis.com/drive/v3/files"
 FORMATS = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
 MAX_BYTES = 60 * 1024 * 1024
 VERSION = 1
+COLLECTIONS = ("homepage", "worship", "fellowship", "outreach")
 Image.MAX_IMAGE_PIXELS = 50_000_000
 
 
@@ -80,8 +81,8 @@ class DriveClient:
             time.sleep(2 ** attempt)
         raise SyncError("Google Drive request failed.")
 
-    def list_images(self, folder_id):
-        folder = self.get(folder_id, operation="Check Homepage folder", fields="id,mimeType,trashed", supportsAllDrives="true")
+    def list_images(self, folder_id, collection="homepage"):
+        folder = self.get(folder_id, operation=f"Check {collection} folder", fields="id,mimeType,trashed", supportsAllDrives="true")
         if folder.get("mimeType") != "application/vnd.google-apps.folder" or folder.get("trashed"):
             raise SyncError("The configured Drive ID is not an active folder.")
         params = {
@@ -93,7 +94,7 @@ class DriveClient:
         }
         files = []
         while True:
-            page = self.get(operation="List Homepage photographs", **params)
+            page = self.get(operation=f"List {collection} photographs", **params)
             if page.get("incompleteSearch"):
                 raise SyncError("Drive returned an incomplete listing; existing photos retained.")
             files.extend(f for f in page.get("files", []) if f.get("mimeType") in FORMATS)
@@ -168,14 +169,16 @@ def safe_file(name):
     return isinstance(name, str) and bool(re.fullmatch(r"[a-z0-9-]+\.webp", name))
 
 
-def sync(client, folder_id, root=ROOT, *, dry_run=False, allow_empty=False):
+def sync(client, folder_id, root=ROOT, *, collection="homepage", dry_run=False, allow_empty=False):
+    if collection not in COLLECTIONS:
+        raise SyncError("Unknown photo collection.")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", folder_id):
         raise SyncError("Use the folder ID only, not the Google Drive URL.")
-    target = root / "public" / "images" / "approved" / "homepage"
+    target = root / "public" / "images" / "approved" / collection
     work = root / ".cache" / "weller-drive"
     if dry_run:
-        items = sorted(client.list_images(folder_id), key=lambda f: (natural_key(f["name"]), f["id"]))
-        print(f"Found {len(items)} supported images:")
+        items = sorted(client.list_images(folder_id, collection), key=lambda f: (natural_key(f["name"]), f["id"]))
+        print(f"{collection.title()}: found {len(items)} supported images:")
         for item in items:
             print("  " + repr(item["name"]))
         return
@@ -184,8 +187,8 @@ def sync(client, folder_id, root=ROOT, *, dry_run=False, allow_empty=False):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise SyncError("A homepage sync is already running.") from None
-        items = sorted(client.list_images(folder_id), key=lambda f: (natural_key(f["name"]), f["id"]))
+            raise SyncError("A photo sync is already running.") from None
+        items = sorted(client.list_images(folder_id, collection), key=lambda f: (natural_key(f["name"]), f["id"]))
         if not items and not allow_empty:
             raise SyncError("Drive returned zero supported images. Existing photos retained. "
                             "Use --allow-empty only if the folder was intentionally cleared.")
@@ -200,7 +203,7 @@ def sync(client, folder_id, root=ROOT, *, dry_run=False, allow_empty=False):
         downloaded = reused = 0
         photos = []
         with tempfile.TemporaryDirectory(prefix="stage-", dir=work) as temporary:
-            stage = Path(temporary) / "homepage"
+            stage = Path(temporary) / collection
             stage.mkdir()
             for index, item in enumerate(items, start=1):
                 name = f"{index:04d}-{slug(item['name'])}.webp"
@@ -218,9 +221,9 @@ def sync(client, folder_id, root=ROOT, *, dry_run=False, allow_empty=False):
                                                  encoding="utf-8")
             # Nothing in public is touched until every photo has been prepared.
             if old == manifest and target.is_dir() and {p.name for p in target.iterdir()} == {p["file"] for p in photos} | {"manifest.json"} and downloaded == 0:
-                print(f"Homepage already current: {len(photos)} images.")
+                print(f"{collection.title()} already current: {len(photos)} images.")
                 return
-            previous = work / ("homepage-backup-" + uuid.uuid4().hex)
+            previous = work / (collection + "-backup-" + uuid.uuid4().hex)
             had_target = target.exists()
             if had_target:
                 target.rename(previous)
@@ -235,7 +238,7 @@ def sync(client, folder_id, root=ROOT, *, dry_run=False, allow_empty=False):
                     print(f"Original manual photos backed up at {previous.relative_to(root)}")
                 else:
                     shutil.rmtree(previous, ignore_errors=True)
-        print(f"Sync complete: {len(photos)} photos, {downloaded} downloaded, {reused} reused.")
+        print(f"{collection.title()} sync complete: {len(photos)} photos, {downloaded} downloaded, {reused} reused.")
         print("Images removed from Drive are no longer in the synchronized folder.")
 
 
@@ -243,15 +246,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="List photos without writing files.")
     parser.add_argument("--allow-empty", action="store_true", help="Allow an intentionally empty folder to clear the slideshow.")
+    parser.add_argument("--collection", choices=COLLECTIONS, help="Sync just one configured collection.")
     args = parser.parse_args()
     # Host-injected environment variables take precedence over local config.
     load_dotenv(dotenv_path=ROOT / ".env", override=False, interpolate=False)
     key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
-    folder = os.environ.get("GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID", "").strip()
-    if not key or not folder:
-        parser.error("Set GOOGLE_DRIVE_API_KEY and GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID in .env or the environment first.")
+    configured = {name: os.environ.get(f"GOOGLE_DRIVE_{name.upper()}_FOLDER_ID", "").strip()
+                  for name in COLLECTIONS}
+    if not key:
+        parser.error("Set GOOGLE_DRIVE_API_KEY in .env or the environment first.")
+    if args.collection and not configured[args.collection]:
+        parser.error(f"Set GOOGLE_DRIVE_{args.collection.upper()}_FOLDER_ID first.")
+    if not args.collection and not configured["homepage"]:
+        parser.error("Set GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID first.")
+    if args.allow_empty and not args.collection:
+        parser.error("--allow-empty requires --collection to explicitly identify the folder.")
+    client = DriveClient(key)
     try:
-        sync(DriveClient(key), folder, dry_run=args.dry_run, allow_empty=args.allow_empty)
+        for name in (args.collection,) if args.collection else COLLECTIONS:
+            if configured[name]:
+                sync(client, configured[name], collection=name, dry_run=args.dry_run,
+                     allow_empty=args.allow_empty)
     except Exception as exc:
         # Do not print URLs, credentials, or request headers.
         print(f"Sync failed: {str(exc).replace(key, '[redacted]')}", file=sys.stderr)

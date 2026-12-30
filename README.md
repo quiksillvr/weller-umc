@@ -40,7 +40,7 @@ Extract the branding kit directly into this folder (not into a nested folder). S
 
 ## Google Drive homepage sync
 
-The script mirrors only the explicitly selected, link-shared Homepage folder. It never writes to Drive. Create a Google Cloud project, enable the Google Drive API, and create an API key restricted to the Google Drive API. The folder and its children must be readable without a user login; for private folders, a different OAuth/service-account setup would be required.
+The script mirrors only explicitly configured, link-shared approved photo folders (Homepage, Worship, Fellowship and Outreach). It never writes to Drive. Create a Google Cloud project, enable the Google Drive API, and create an API key restricted to the Google Drive API. The folder and its children must be readable without a user login; for private folders, a different OAuth/service-account setup would be required.
 
 On Ubuntu, from the project root:
 
@@ -63,6 +63,12 @@ Do not commit the API key, folder configuration, photos or backups. The sync loa
 
 The sync lists all direct children with pagination, supports JPEG, PNG, WebP, AVIF and GIF, and orders photos naturally by filename. It creates metadata-free WebP copies up to 1800 pixels without cropping, preserves original Drive files, reuses unchanged optimized copies, and removes deleted images from the local managed folder after a successful sync. GIFs are converted to their first frame. Drive file descriptions are used as alt text; descriptive filenames or a generic church-photo label are fallbacks. Review these descriptions before launch.
 
-The first successful sync saves the previous manual homepage folder under gitignored .cache/weller-drive/. A failed download or conversion leaves existing media untouched. An unexpectedly empty source is rejected; pass --allow-empty only to intentionally clear the slideshow. No automatic schedule or hosting deployment is configured yet. Restart Astro after syncing for local preview.
+The first successful sync saves the previous manual homepage folder under gitignored .cache/weller-drive/. A failed download or conversion leaves existing media untouched. An unexpectedly empty source is rejected; pass --collection homepage --allow-empty (or the relevant collection name) only to intentionally clear that collection. No automatic schedule or hosting deployment is configured yet. Restart Astro after syncing for local preview.
+
+## Life at Weller photo collections
+
+Set the optional GOOGLE_DRIVE_WORSHIP_FOLDER_ID, GOOGLE_DRIVE_FELLOWSHIP_FOLDER_ID and GOOGLE_DRIVE_OUTREACH_FOLDER_ID in the ignored .env as each approved folder is ready. All configured collections are synchronized with npm run sync:drive. Use npm run sync:drive -- --collection worship --dry-run to inspect just Worship, or omit --dry-run to sync it. Unsupported files, including videos, are ignored. Each collection has its own image directory, manifest and cache reuse; failures leave the affected collection's last good images intact, but earlier successful collections may already have updated. An intentionally empty collection needs --collection NAME --allow-empty.
+
+The first image in each collection's natural filename order is the corresponding homepage card image. Remaining images are available locally for future gallery pages. Existing manually supplied card images are fallbacks until a manifest exists. Restart Astro after sync. No Drive IDs or API keys belong in Git.
 
 See PROJECT_STATUS.md for decisions and remaining work.
