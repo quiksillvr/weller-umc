@@ -1,0 +1,18 @@
+{
+  "name": "weller-umc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:drive": "python3 scripts/sync_homepage.py"
+  },
+  "dependencies": {
+    "astro": "^6.0.0"
+  }
+}

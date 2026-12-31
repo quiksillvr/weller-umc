@@ -1,0 +1,64 @@
+# Project status
+
+## 2026-12-27 — Phase 1: scaffold and design direction
+
+- Agreed: Astro static frontend, royal purple/gold/cream palette, inviting photo-led home page and Life at Weller section.
+- Repository is public by owner's choice. Never store secrets or private church media here.
+- Initial scaffold includes responsive homepage prototype, accessible navigation, design tokens and local run instructions.
+- Palette revised at owner's request: royal purple #59328a, gold #d5aa59, cream #f8f5ec, and soft lavender #e7ddf2. Initial local layout and palette approved by owner.
+- Plain CSS for the first prototype to minimize dependencies; Tailwind can be added if useful.
+- Current WordPress site remains live; no deployment or migration yet.
+
+## 2026-12-28 — Phase 2: media preparation
+
+- Verified access to the church logo and separate website photo folders. The approved folders were empty when inspected.
+- Added reusable logo and photo components with local-media fallbacks; the original media stays outside the public repository.
+- No Drive IDs or credentials committed. The approved photo folder will be configured through private deployment settings when synchronization is implemented.
+- Still need local build verification, approved photo selections, image-specific alt text and automated sync.
+
+## Branding update
+
+- Website owner approved the local preview of the Faithful Refresh logo (concept 1); formal church leadership approval remains pending.
+- Header prefers the horizontal SVG wordmark; footer prefers the full SVG logo; PNG and original emblem fallbacks retained. Browser favicon and optional Apple touch icon wired up.
+- Brand files supplied locally under public/images/approved/; no image binaries added to Git. Local build and responsive visual checks pending.
+
+## Homepage slideshow
+
+- Added a reusable hero slideshow that discovers approved local images, supports manual navigation and optional seven-second rotation, and preserves the single-image/empty-folder fallback.
+- Automatic playback is opt-in; navigation, focus, pointer entry, page visibility and reduced-motion changes stop playback. Controls require JavaScript, but the first photo is visible without it.
+- Header location alignment confirmed by owner. Slideshow pending local testing with real photographs; Drive synchronization remains separate work.
+
+## Homepage photo import
+
+- Downloaded and prepared 27 owner-selected images from the approved Homepage Drive folder; converted to optimized WebP, preserved numeric order, removed metadata and added descriptive filenames. The GIF was converted to a still image.
+- Removed the 12-image cap and adjusted slideshow sizing to contain entire photos rather than crop them. Photo package supplied separately, outside Git; local extraction and visual/build testing pending.
+- Direct automated Drive synchronization remains planned.
+
+## Google Drive sync (2026-12-29)
+
+- Added Python/Pillow read-only sync for the approved link-shared Homepage folder with API-key authentication, dry run, pagination, numeric sorting, image optimization and metadata removal.
+- Successful sync mirrors changes, caches unchanged optimized copies via a manifest, retains a backup of the original manual import, and leaves the last good collection intact on failures.
+- Hero reads manifest alt text and respects an intentionally cleared slideshow. No photos, folder IDs or keys committed.
+- Owner verified API configuration, dry run, initial download of 27 images, removal and re-addition, cache reuse, recovery from HTTP 403 and slideshow appearance. Lockfile pushed successfully. Production build status not independently verified.
+- 2026-12-30: Added automatic local .env loading via python-dotenv, preserving host environment precedence. Owner verified automatic .env loading with the previously exported variables unset. Future hosting schedule and deploy secrets remain planned.
+
+## Life at Weller photos (2026-12-30)
+
+- Worship folder now contains 23 supported images and one MP4; the video is intentionally not included in image synchronization.
+- Generalized the existing sync for optional Worship, Fellowship and Outreach collections. Each has its own manifest and optimized assets; the first naturally sorted image populates its homepage card. Existing homepage sync and manual card fallbacks are retained.
+- Owner verified Worship sync (23 images) and homepage card rendering. Fellowship and Outreach still pending. Dedicated gallery pages and video integration remain planned.
+
+- Added miniature card slideshows using the first three images in natural filename order, with staggered autoplay, pause/next controls and reduced-motion support. Owner visually verified the miniature slideshows.
+
+- Fellowship folder contains 44 approved photographs, including two HEIF MIME types and five JPEG MIME types with HEIC filename extensions. Added pillow-heif decoding and HEIC/HEIF MIME support while retaining the existing cache and WebP optimization. Local dependency installation and Fellowship sync/render test pending.
+
+## Next steps
+
+- [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
+- [ ] Obtain approved church logo and photo samples; identify a dedicated approved Google Drive folder.
+- [ ] Confirm site content, service times, navigation and church leadership design feedback.
+- [ ] Add events, worship, ministries, galleries, contact and accessibility checks.
+- [ ] Evaluate WordPress content editing versus simpler CMS; integrate Google Drive/Calendar and videos.
+- [ ] Configure secret handling, test staging, verify redirects and launch only after approval.
+
+No API credentials, actual photographs, production deployment, or live WordPress changes in this phase.

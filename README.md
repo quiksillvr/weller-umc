@@ -1,0 +1,74 @@
+# Weller UMC website redesign
+
+A static Astro prototype for Weller United Methodist Church in Thurmont, Maryland. The existing WordPress site remains untouched.
+
+## Local development
+
+Use a supported Node.js LTS release (22.23.4 or later; see Astro's current requirements).
+
+```sh
+npm install
+npm run dev
+```
+
+Open http://localhost:4321. To verify a production build, run `npm run build`. Run `npm run preview` to preview the build.
+
+Commit the generated package-lock.json after the first successful install to pin dependency resolution.
+
+## Content and privacy
+
+This is a public repository. Do not commit credentials, internal church records, unapproved photographs, or personal data. Photography placeholders are intentional. Use public-approved images only, with appropriate permission. Keep the current site live while developing. The prototype includes a noindex directive; that is not access control.
+
+## Local photo preview
+
+Create `public/images/approved/` and put approved media there. This directory is intentionally gitignored; the eventual build pipeline must populate it before building. Restart the dev server after adding files if needed.
+
+| File | Use |
+| --- | --- |
+| weller-horizontal-logo.svg (or .png) | Header wordmark |
+| weller-full-logo.svg (or .png) | Footer lockup |
+| weller-emblem.svg (or .png), weller-logo.png | Fallback emblem |
+| favicon.svg, favicon.png, favicon.ico | Browser tab icon |
+| apple-touch-icon.png | iOS home screen icon (optional) |
+| homepage/01-congregation.jpg, homepage/02-church-picnic.webp, etc. | Homepage slideshow (JPG, PNG, WebP or AVIF) |
+| hero.webp | Single welcome image fallback |
+| worship.webp | Worship card |
+| fellowship.webp | Fellowship card |
+| outreach.webp | Outreach card |
+
+Extract the branding kit directly into this folder (not into a nested folder). SVG logos are preferred when available; PNG files and the existing logo are fallbacks. The site renders placeholders if files are absent. Use only church-approved photos, strip metadata before publishing, and review image-specific alt text and cropping. The homepage slideshow discovers all supported images directly inside `public/images/approved/homepage/` at render/build time, ordered by filename. Use descriptive names (e.g. `01-congregation-in-sanctuary.jpg`) because the prototype uses them as alt text; review them for accuracy. One image displays without controls; two or more enable previous, next and optional automatic playback. Restart the dev server after adding photos if necessary. For the initial 27-photo collection, extract the prepared homepage ZIP into `public/images/approved/`. The image files remain gitignored. The manual import remains a fallback until the first successful sync. Production hosting is not yet configured.
+
+## Google Drive homepage sync
+
+The script mirrors only explicitly configured, link-shared approved photo folders (Homepage, Worship, Fellowship and Outreach). It never writes to Drive. Create a Google Cloud project, enable the Google Drive API, and create an API key restricted to the Google Drive API. The folder and its children must be readable without a user login; for private folders, a different OAuth/service-account setup would be required.
+
+On Ubuntu, from the project root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-sync.txt
+
+# First-time setup only: do not overwrite an existing .env.
+if [ ! -e .env ]; then cp .env.example .env; fi
+chmod 600 .env
+nano .env # Fill in the API key and approved Homepage folder ID.
+
+npm run sync:drive -- --dry-run
+npm run sync:drive
+npm run build
+```
+
+Do not commit the API key, folder configuration, photos or backups. The sync loads the project-root .env automatically, without overriding environment variables supplied by the shell or hosting platform. The file is gitignored and plaintext; restrict its permissions to 600. Never place credentials in public/ or use a PUBLIC_ variable name. For future unattended deployment, configure the key and folder ID as host secrets, run the sync before the static build, and only publish if both succeed.
+
+The sync lists all direct children with pagination, supports JPEG, PNG, WebP, AVIF, GIF, HEIC and HEIF, and orders photos naturally by filename. It creates metadata-free WebP copies up to 1800 pixels without cropping, preserves original Drive files, reuses unchanged optimized copies, and removes deleted images from the local managed folder after a successful sync. GIFs are converted to their first frame; HEIC/HEIF uses the primary image via pillow-heif. Pillow detects actual image contents, so JPEG files with HEIC extensions are also handled. Drive file descriptions are used as alt text; descriptive filenames or a generic church-photo label are fallbacks. Review these descriptions before launch.
+
+The first successful sync saves the previous manual homepage folder under gitignored .cache/weller-drive/. A failed download or conversion leaves existing media untouched. An unexpectedly empty source is rejected; pass --collection homepage --allow-empty (or the relevant collection name) only to intentionally clear that collection. No automatic schedule or hosting deployment is configured yet. Restart Astro after syncing for local preview.
+
+## Life at Weller photo collections
+
+Set the optional GOOGLE_DRIVE_WORSHIP_FOLDER_ID, GOOGLE_DRIVE_FELLOWSHIP_FOLDER_ID and GOOGLE_DRIVE_OUTREACH_FOLDER_ID in the ignored .env as each approved folder is ready. All configured collections are synchronized with npm run sync:drive. Use npm run sync:drive -- --collection worship --dry-run to inspect just Worship, or omit --dry-run to sync it. Unsupported files, including videos, are ignored. Each collection has its own image directory, manifest and cache reuse; failures leave the affected collection's last good images intact, but earlier successful collections may already have updated. An intentionally empty collection needs --collection NAME --allow-empty.
+
+The first three supported images in each collection's natural filename order form its homepage mini slideshow (e.g. 1, 2, 3; no renaming required). Remaining images stay available for future galleries. Cards rotate gently with staggered start times, pause offscreen or on hover, and provide pause/play and next buttons. Reduced-motion preferences disable autoplay initially and remove fades. Zero images show the placeholder; one image stays static. Existing manually supplied card images are fallbacks until a manifest exists. Restart Astro after sync. No Drive IDs or API keys belong in Git.
+
+See PROJECT_STATUS.md for decisions and remaining work.

@@ -1,0 +1,152 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props {
+  file: string;
+  alt: string;
+  placeholder: string;
+  className?: string;
+  featured?: boolean;
+  collection?: 'worship' | 'fellowship' | 'outreach';
+}
+const { file, alt, placeholder, className, featured = false, collection } = Astro.props;
+const publicDir = join(process.cwd(), 'public');
+const fallback = 'images/approved/' + file;
+let photos: {path: string; alt: string}[] = existsSync(join(publicDir, fallback))
+  ? [{path: fallback, alt}] : [];
+const manifestPath = collection ? join(publicDir, 'images', 'approved', collection, 'manifest.json') : undefined;
+if (manifestPath && existsSync(manifestPath)) {
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  if (manifest?.version !== 1 || !Array.isArray(manifest.photos)) {
+    throw new Error('Invalid photo manifest: ' + collection);
+  }
+  photos = manifest.photos.slice(0, 3).map((photo: {file: string; alt: string}) => {
+    if (!photo || typeof photo.file !== 'string' || !/^[a-z0-9-]+\.webp$/.test(photo.file) || typeof photo.alt !== 'string') {
+      throw new Error('Invalid featured photo: ' + collection);
+    }
+    const path = 'images/approved/' + collection + '/' + photo.file;
+    if (!existsSync(join(publicDir, path))) throw new Error('Missing featured photo: ' + collection);
+    return {path, alt: photo.alt};
+  });
+}
+const delay = collection === 'fellowship' ? 11000 : collection === 'outreach' ? 14000 : 8000;
+---
+{photos.length > 1 ? (
+  <div class:list={['church-photo', 'mini-slideshow', className]} data-mini-slideshow data-delay={delay}
+    role="region" aria-label={alt + ' photographs'}>
+    {photos.map((photo, i) => (
+      <img class:list={['mini-slide', { 'is-current': i === 0 }]}
+        src={import.meta.env.BASE_URL + photo.path} alt={photo.alt}
+        aria-hidden={i !== 0 ? 'true' : undefined}
+        loading="lazy" decoding="async" />
+    ))}
+    <div class="mini-controls" hidden>
+      <button type="button" data-mini-toggle aria-label={'Pause ' + alt + ' slideshow'}>
+        <span data-mini-symbol aria-hidden="true">Ⅱ</span>
+      </button>
+      <button type="button" data-mini-next aria-label={'Next ' + alt + ' photograph'}>
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+  </div>
+) : photos.length === 1 ? (
+  <div class:list={['church-photo', className]}>
+    <img src={import.meta.env.BASE_URL + photos[0].path} alt={photos[0].alt}
+      loading={featured ? 'eager' : 'lazy'}
+      fetchpriority={featured ? 'high' : 'auto'} decoding="async" />
+  </div>
+) : (
+  <div class:list={['photo-placeholder', className]}><span>{placeholder}</span></div>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mini-slideshow]').forEach(root => {
+    if (root.dataset.initialized) return;
+    const slides = Array.from(root.querySelectorAll<HTMLImageElement>('.mini-slide'));
+    const controls = root.querySelector<HTMLElement>('.mini-controls');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-mini-toggle]');
+    const symbol = root.querySelector<HTMLElement>('[data-mini-symbol]');
+    const next = root.querySelector<HTMLButtonElement>('[data-mini-next]');
+    if (slides.length < 2 || !controls || !toggle || !symbol || !next) return;
+    root.dataset.initialized = 'true';
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const label = root.getAttribute('aria-label') || 'Photo';
+    let index = 0;
+    let timer: number | undefined;
+    let paused = motion.matches;
+    let visible = false;
+    let hovered = false;
+    let first = true;
+    let generation = 0;
+    function clear() {
+      window.clearTimeout(timer);
+      timer = undefined;
+    }
+    function updateControls() {
+      if (!toggle || !symbol) return;
+      toggle.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + label + ' slideshow');
+      symbol.textContent = paused ? '▶' : 'Ⅱ';
+    }
+    function schedule() {
+      clear();
+      if (paused || !visible || hovered || document.hidden) return;
+      const delay = first ? Number(root.dataset.delay || 8000) : 12000;
+      timer = window.setTimeout(async () => {
+        first = false;
+        await advance();
+        schedule();
+      }, delay);
+    }
+    async function advance() {
+      const request = ++generation;
+      const candidate = (index + 1) % slides.length;
+      try { await slides[candidate].decode(); } catch { return; }
+      if (request !== generation) return;
+      index = candidate;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-current', i === index);
+        if (i === index) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+    }
+    function pause() {
+      paused = true;
+      generation++;
+      clear();
+      updateControls();
+    }
+    toggle.addEventListener('click', () => {
+      if (!paused) pause();
+      else {
+        paused = false;
+        updateControls();
+        schedule();
+      }
+    });
+    next.addEventListener('click', () => { pause(); void advance(); });
+    root.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') { hovered = true; generation++; clear(); }
+    });
+    root.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    root.addEventListener('focusin', event => {
+      if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) pause();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) generation++;
+      schedule();
+    });
+    motion.addEventListener('change', event => { if (event.matches) pause(); });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        if (!visible) generation++;
+        schedule();
+      }, {threshold: 0.15});
+      observer.observe(root);
+    } else {
+      visible = true;
+      schedule();
+    }
+    updateControls();
+    controls.hidden = false;
+  });
+</script>

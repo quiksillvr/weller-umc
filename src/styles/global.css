@@ -1,0 +1,126 @@
+ :root {
+  color-scheme: light;
+  --royal-purple: #59328a; --gold: #d5aa59; --cream: #f8f5ec;
+  --lavender: #e7ddf2; --slate: #253039; --white: #fffdf8;
+  font-family: system-ui, sans-serif; color: var(--slate); background: var(--cream);
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #59328a; outline-offset: 4px; }
+.skip { position: absolute; top: -100px; left: 1rem; padding: .75rem; background: white; z-index: 2; }
+.skip:focus { top: 1rem; }
+.wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.5rem; flex-wrap: wrap; }
+.brand { display: flex; gap: .7rem; align-items: center; text-decoration: none; color: var(--royal-purple); }
+.brand-mark { font-size: 2rem; line-height: 1; }
+.brand strong, .brand small { display: block; }
+.brand small { font-size: .8rem; }
+nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: stretch; gap: 2rem; padding-block: 2rem 4rem; }
+.hero-copy { align-self: center; padding-block: 1rem; }
+.eyebrow { font-size: .8rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; color: var(--royal-purple); }
+h1,h2,h3 { color: var(--royal-purple); line-height: 1.12; margin: 0 0 1rem; }
+h1,h2 { font-family: Georgia, serif; font-weight: 500; }
+h1 { font-size: clamp(3rem, 6.5vw, 5.8rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(2.1rem, 4vw, 3.6rem); letter-spacing: -.035em; }
+h3 { font-size: 1.35rem; }
+.hero-copy > p:not(.eyebrow), .intro { font-size: 1.15rem; max-width: 36rem; }
+.button { display: inline-flex; gap: 1rem; align-items: center; margin-top: 1rem; background: var(--royal-purple); color: white; padding: .85rem 1.3rem; border-radius: 2rem; text-decoration: none; font-weight: 650; }
+.button:hover { text-decoration: underline; }
+.photo-placeholder { display: grid; place-items: center; text-align: center; padding: 1rem; background: #e7ddf2; color: var(--royal-purple); border-radius: 1rem; min-height: 13rem; }
+.photo-placeholder span { font-size: .9rem; border: 1px dashed currentColor; border-radius: .5rem; padding: .7rem; }
+.hero-photo { min-height: 26rem; background: linear-gradient(145deg,#e7ddf2,#cbb8e3); border-radius: 5rem 1rem 5rem 1rem; }
+.life { padding-block: 2rem 5rem; }
+.stories { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2rem; }
+.story h3 { margin-top: 1rem; }
+.story p { margin-bottom: 0; }
+.gold { background: #f0dfb5; }
+.plum { background: #efe1ed; }
+.lavender { background: var(--lavender); }
+.visit { background: var(--royal-purple); color: white; padding-block: 4rem; }
+.visit h2, .visit .eyebrow { color: white; }
+.visit a:focus-visible { outline-color: #fffdf8; }
+.light { background: var(--gold); color: var(--slate); }
+.footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem; font-size: .9rem; }
+@media(max-width: 760px) {
+  .hero, .stories { grid-template-columns: 1fr; }
+  .hero-photo { min-height: 18rem; }
+  .wrap { width: calc(100% - 2rem); }
+  .header { gap: .8rem; }
+  nav { gap: 1rem; }
+}
+
+.church-logo { display: block; width: 74px; height: 74px; object-fit: contain; }
+.footer-brand { display: flex; align-items: center; gap: .65rem; }
+.footer-brand .church-logo { width: 48px; height: 48px; }
+.church-photo { position: relative; overflow: hidden; border-radius: 1rem; aspect-ratio: 4 / 3; }
+.church-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.church-photo.hero-photo { aspect-ratio: auto; border-radius: 5rem 1rem 5rem 1rem; }
+
+/* Faithful Refresh brand lockups */
+.brand { min-width: 0; max-width: 100%; }
+.header-logo-lockup, .footer-logo-lockup { display: flex; flex-direction: column; align-items: center; gap: .2rem; max-width: 100%; }
+.header-logo-lockup { position: relative; width: clamp(220px, 30vw, 282px); }
+.church-logo-horizontal { display: block; width: 100%; height: auto; }
+.header-logo-lockup small { position: absolute; left: 41.8%; top: 70%; font-size: clamp(.68rem, 1vw, .8rem); line-height: 1.2; white-space: nowrap; }
+.church-logo-full { display: block; width: 185px; max-width: 100%; height: auto; }
+.footer-logo-lockup small { color: var(--royal-purple); }
+.footer { align-items: center; }
+@media (max-width: 760px) {
+  .header-logo-lockup { width: min(270px, 100%); }
+}
+
+/* Homepage photo slideshow */
+.hero-slideshow { position: relative; min-width: 0; min-height: 26rem; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .65rem; }
+.slideshow-frame { position: relative; overflow: hidden; height: 100%; min-height: 26rem; }
+.slideshow-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.slideshow-image[hidden], .slideshow-controls[hidden] { display: none; }
+.slideshow-controls { display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.slideshow-controls button { background: var(--royal-purple); color: white; border: 1px solid var(--royal-purple); border-radius: 2rem; min-width: 44px; min-height: 44px; padding: .25rem .8rem; cursor: pointer; font: inherit; font-weight: 650; }
+.slideshow-controls button:hover { background: var(--gold); color: var(--slate); }
+.slideshow-controls button:focus-visible { outline: 3px solid var(--royal-purple); outline-offset: 3px; }
+.slideshow-controls button[data-prev], .slideshow-controls button[data-next] { font-size: 1.65rem; line-height: 1; }
+.slideshow-count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--royal-purple); min-width: 3.5rem; text-align: center; }
+@media(max-width: 760px) { .hero-slideshow, .slideshow-frame { min-height: 18rem; } }
+
+/* Life at Weller: three naturally ordered featured photographs per card. */
+.story > .church-photo, .story > .photo-placeholder {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  width: 100%;
+}
+.mini-slide { opacity: 0; transition: opacity .8s ease-in-out; }
+.mini-slide.is-current { opacity: 1; z-index: 1; }
+.mini-controls {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  display: flex;
+  gap: .35rem;
+  z-index: 2;
+}
+.mini-controls[hidden] { display: none; }
+.mini-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: var(--royal-purple);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.mini-controls button[data-mini-next] { font-size: 1.6rem; }
+.mini-controls button:hover { background: var(--gold); color: var(--slate); }
+.mini-controls button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mini-slide { transition: none; }
+}
