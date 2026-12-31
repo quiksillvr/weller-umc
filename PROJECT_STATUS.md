@@ -56,7 +56,7 @@
 
 - Homepage, Worship, Fellowship and Outreach photographs visually approved by owner (104 photos selected across collections; subject to ongoing edits).
 - Owner approved initial navigation and migration scope: omit weekly bulletins and dedicated leadership page; include History under About Us and a separate Cemetery page. Resources will cover newsletters, prayer requests and helpful links. Worship will include online worship and sermon-by-phone.
-- Existing site uses Simple Calendar. Added separate read-only Calendar sync, local cached public events, six-event homepage list and /events/ list. Owner configured the public calendar and separate API key and visually confirmed the homepage's six live events. Added per-event Google Calendar links and static iCalendar downloads for both event lists; import/build testing pending. No deployment or scheduled refresh yet.
+- Existing site uses Simple Calendar. Added separate read-only Calendar sync, local cached public events, six-event homepage list and /events/ list. Owner configured the public calendar and separate API key and visually confirmed the homepage's six live events. Added per-event Google Calendar links and static iCalendar downloads for both event lists; Owner confirmed the event export works and requested replacing the expanding disclosure with compact Google and Apple-style calendar icons. Both pages now use direct links with accessible labels and 44px targets. Updated layout/build verification pending. No deployment or scheduled refresh yet.
 
 ## Next steps
 
