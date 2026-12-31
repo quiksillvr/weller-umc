@@ -1,0 +1,19 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; intro: string; links?: {label: string; path: string}[]; }
+const { title, intro, links = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<BaseLayout title={title + ' | Weller United Methodist Church'}>
+  <main id="main" class="wrap interior-page">
+    <p class="eyebrow">Weller United Methodist Church</p>
+    <h1>{title}</h1>
+    <p class="intro">{intro}</p>
+    {links.length > 0 && <div class="interior-links">{links.map(link => <a class="button" href={base + link.path}>{link.label} <span aria-hidden="true">→</span></a>)}</div>}
+    <div class="interior-notice">
+      <h2>More information coming soon</h2>
+      <p>We're preparing this section of our new website. In the meantime, please visit our current church website for information.</p>
+      <a class="button" href="https://wellerchurch.com/">Visit our current website <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</BaseLayout>

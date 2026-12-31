@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ChurchLogo from '../components/ChurchLogo.astro';
 import ChurchPhoto from '../components/ChurchPhoto.astro';
 import HeroSlideshow from '../components/HeroSlideshow.astro';
 import UpcomingEvents from '../components/UpcomingEvents.astro';
@@ -11,17 +10,6 @@ const stories = [
 ];
 ---
 <BaseLayout>
-  <header class="header wrap">
-    <a class="brand" href="/" aria-label="Weller United Methodist Church home">
-      <ChurchLogo variant="header" />
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#welcome">Welcome</a>
-      <a href="#life">Life at Weller</a>
-      <a href="#events">Events</a>
-      <a href="#visit">Visit</a>
-    </nav>
-  </header>
   <main id="main">
     <section id="welcome" class="hero wrap">
       <div class="hero-copy">
@@ -56,5 +44,4 @@ const stories = [
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><div class="footer-brand"><ChurchLogo variant="footer" /></div><p>Design prototype — not the official live website.</p></footer>
 </BaseLayout>

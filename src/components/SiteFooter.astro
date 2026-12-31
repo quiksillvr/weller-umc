@@ -1,0 +1,11 @@
+---
+import ChurchLogo from './ChurchLogo.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<footer class="wrap footer site-footer">
+  <div class="footer-brand"><ChurchLogo variant="footer" /></div>
+  <div class="footer-info">
+    <div class="footer-links"><a href={base + 'contact/'}>Contact</a><a href={base + 'events/'}>Church calendar</a><a href="https://wellerchurch.com/">Current church website</a></div>
+    <p>Design prototype — not the official live website.</p>
+  </div>
+</footer>

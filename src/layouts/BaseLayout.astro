@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { approvedMedia } from '../services/approvedMedia';
 const faviconSvg = approvedMedia('favicon.svg');
 const faviconPng = approvedMedia('favicon.png');
@@ -22,6 +24,8 @@ const { title = 'Weller United Methodist Church' } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader />
     <slot />
+    <SiteFooter />
   </body>
 </html>

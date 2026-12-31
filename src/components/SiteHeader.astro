@@ -1,0 +1,63 @@
+---
+import ChurchLogo from './ChurchLogo.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = (path = '') => base + path;
+const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const active = (path = '') => (href(path).replace(/\/+$/, '') || '/') === current;
+const links = [
+  { label: 'Worship', path: 'worship/' }, { label: 'Fellowship', path: 'fellowship/' },
+  { label: 'Outreach', path: 'outreach/' }, { label: 'Events', path: 'events/' },
+  { label: 'Resources', path: 'resources/' }, { label: 'Cemetery', path: 'cemetery/' },
+  { label: 'Contact', path: 'contact/' },
+];
+---
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <div class="site-brand-row">
+      <a class="brand" href={href()} aria-label="Weller United Methodist Church home"><ChurchLogo variant="header" /></a>
+      <button class="mobile-menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>☰ Menu</button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href={href()} aria-current={active() ? 'page' : undefined}>Home</a>
+      <details class:list={['nav-dropdown', {'nav-section-current': active('about/') || active('about/history/')}]}>
+        <summary>About Us <span aria-hidden="true">▾</span></summary>
+        <div class="nav-dropdown-panel">
+          <a href={href('about/')} aria-current={active('about/') ? 'page' : undefined}>About Weller</a>
+          <a href={href('about/history/')} aria-current={active('about/history/') ? 'page' : undefined}>Our History</a>
+        </div>
+      </details>
+      {links.map(link => <a href={href(link.path)} aria-current={active(link.path) ? 'page' : undefined}>{link.label}</a>)}
+      <a class="nav-give" href={href('give/')} aria-current={active('give/') ? 'page' : undefined}>Give Online</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const nav = header?.querySelector<HTMLElement>('.site-nav');
+  const toggle = header?.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
+  const dropdown = header?.querySelector<HTMLDetailsElement>('.nav-dropdown');
+  if (header && nav && toggle) {
+    const mobile = window.matchMedia('(max-width: 760px)');
+    function setMenu(open: boolean) {
+      if (!nav || !toggle) return;
+      nav.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!open && dropdown) dropdown.open = false;
+    }
+    header.dataset.enhanced = 'true';
+    toggle.hidden = false;
+    setMenu(false);
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    mobile.addEventListener('change', () => setMenu(false));
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Node)) return;
+      if (dropdown && !dropdown.contains(event.target)) dropdown.open = false;
+      if (!header.contains(event.target) && mobile.matches) setMenu(false);
+    });
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (dropdown?.open) { dropdown.open = false; dropdown.querySelector('summary')?.focus(); }
+      else if (mobile.matches && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+  }
+</script>

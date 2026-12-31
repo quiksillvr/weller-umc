@@ -1,13 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ChurchLogo from '../components/ChurchLogo.astro';
 import UpcomingEvents from '../components/UpcomingEvents.astro';
 ---
 <BaseLayout title="Church calendar | Weller United Methodist Church">
-  <header class="header wrap">
-    <a class="brand" href={import.meta.env.BASE_URL} aria-label="Weller United Methodist Church home"><ChurchLogo variant="header" /></a>
-    <nav aria-label="Main navigation"><a href={import.meta.env.BASE_URL}>Home</a><a href={import.meta.env.BASE_URL + '#visit'}>Visit</a></nav>
-  </header>
   <main id="main"><UpcomingEvents full /></main>
-  <footer class="wrap footer"><div class="footer-brand"><ChurchLogo variant="footer" /></div><p>Design prototype — not the official live website.</p></footer>
 </BaseLayout>

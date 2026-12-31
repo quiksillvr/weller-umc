@@ -58,6 +58,8 @@
 - Owner approved initial navigation and migration scope: omit weekly bulletins and dedicated leadership page; include History under About Us and a separate Cemetery page. Resources will cover newsletters, prayer requests and helpful links. Worship will include online worship and sermon-by-phone.
 - Existing site uses Simple Calendar. Added separate read-only Calendar sync, local cached public events, six-event homepage list and /events/ list. Owner configured the public calendar and separate API key and visually confirmed the homepage's six live events. Added per-event Google Calendar links and static iCalendar downloads for both event lists; Owner confirmed the event export works and requested replacing the expanding disclosure with compact Google and Apple-style calendar icons. Both pages now use direct links with accessible labels and 44px targets. Updated layout/build verification pending. No deployment or scheduled refresh yet.
 
+- Added shared site header and footer in BaseLayout, active navigation links, accessible responsive menu, About Us dropdown (About Weller and Our History), and draft routes for all agreed sections. Give Online is a placeholder until the existing provider is confirmed. Existing homepage and calendar content retained. Local build and visual testing pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
