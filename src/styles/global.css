@@ -124,3 +124,18 @@ h3 { font-size: 1.35rem; }
 @media (prefers-reduced-motion: reduce) {
   .mini-slide { transition: none; }
 }
+
+/* Church calendar */
+.events-section { padding-block: 2rem 4.5rem; border-top: 1px solid #e5d9c4; }
+.events-section .intro { margin-bottom: 1.6rem; }
+.events-list { list-style: none; padding: 0; margin: 0; max-width: 820px; }
+.event-row { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #e5d9c4; }
+.event-date { flex: 0 0 68px; min-height: 68px; display: grid; align-content: center; justify-items: center; background: var(--lavender); color: var(--royal-purple); border-radius: .75rem; line-height: 1.1; padding: .5rem; }
+.event-date span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.event-date strong { font-size: 1.85rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.event-info { min-width: 0; overflow-wrap: anywhere; }
+.event-info h3 { font-size: 1.12rem; margin: 0 0 .25rem; }
+.event-info p { margin: 0; font-size: .92rem; }
+.events-note { font-size: .85rem; }
+.events-empty { max-width: 40rem; }
+.events-full h1 { font-size: clamp(2.4rem,5vw,4rem); }

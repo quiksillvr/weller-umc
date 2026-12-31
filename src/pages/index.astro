@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ChurchLogo from '../components/ChurchLogo.astro';
 import ChurchPhoto from '../components/ChurchPhoto.astro';
 import HeroSlideshow from '../components/HeroSlideshow.astro';
+import UpcomingEvents from '../components/UpcomingEvents.astro';
 const stories = [
   { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender', file: 'worship.webp', collection: 'worship' as const, alt: 'Worship at Weller' },
   { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold', file: 'fellowship.webp', collection: 'fellowship' as const, alt: 'Fellowship at Weller' },
@@ -17,6 +18,7 @@ const stories = [
     <nav aria-label="Main navigation">
       <a href="#welcome">Welcome</a>
       <a href="#life">Life at Weller</a>
+      <a href="#events">Events</a>
       <a href="#visit">Visit</a>
     </nav>
   </header>
@@ -44,6 +46,7 @@ const stories = [
         ))}
       </div>
     </section>
+    <UpcomingEvents />
     <section id="visit" class="visit">
       <div class="wrap">
         <p class="eyebrow">You're welcome here</p>

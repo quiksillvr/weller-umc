@@ -71,4 +71,18 @@ Set the optional GOOGLE_DRIVE_WORSHIP_FOLDER_ID, GOOGLE_DRIVE_FELLOWSHIP_FOLDER_
 
 The first three supported images in each collection's natural filename order form its homepage mini slideshow (e.g. 1, 2, 3; no renaming required). Remaining images stay available for future galleries. Cards rotate gently with staggered start times, pause offscreen or on hover, and provide pause/play and next buttons. Reduced-motion preferences disable autoplay initially and remove fades. Zero images show the placeholder; one image stays static. Existing manually supplied card images are fallbacks until a manifest exists. Restart Astro after sync. No Drive IDs or API keys belong in Git.
 
+## Google Calendar sync
+
+Use only a dedicated, already-public church events calendar, not a personal or internal calendar. In the existing Weller Website Cloud project, enable Google Calendar API and create a separate key restricted to Calendar API. Keep the Drive key unchanged. Copy the public calendar's Calendar ID from Google Calendar > Settings and sharing > Integrate calendar, or the existing WordPress Simple Calendar configuration. Set GOOGLE_CALENDAR_API_KEY and GOOGLE_CALENDAR_ID in the ignored .env.
+
+With the existing Python virtual environment activated:
+
+```sh
+npm run sync:calendar -- --dry-run
+npm run sync:calendar
+npm run build
+```
+
+This read-only sync fetches the next 90 days, expands recurring events and keeps only titles and start/end times of public default events. Private/confidential and cancelled events are excluded; no attendee details or descriptions are downloaded. It writes an atomic local cache under ignored .cache/weller-calendar/. The homepage shows up to six upcoming events and /events/ lists the synced 90-day window. Times use America/New_York, including all-day events. Missing or older-than-48-hour cache falls back to the existing church website on the next render/build. Failed sync leaves the cache unchanged. Rebuild or restart Astro after syncing; scheduled sync and deployment are not configured yet. The existing Drive synchronization remains independent.
+
 See PROJECT_STATUS.md for decisions and remaining work.

@@ -52,6 +52,12 @@
 
 - Fellowship folder contains 44 approved photographs, including two HEIF MIME types and five JPEG MIME types with HEIC filename extensions. Added pillow-heif decoding and HEIC/HEIF MIME support while retaining the existing cache and WebP optimization. Local dependency installation and Fellowship sync/render test pending.
 
+## Calendar and migration (2026-12-30)
+
+- Homepage, Worship, Fellowship and Outreach photographs visually approved by owner (104 photos selected across collections; subject to ongoing edits).
+- Owner approved initial navigation and migration scope: omit weekly bulletins and dedicated leadership page; include History under About Us and a separate Cemetery page. Resources will cover newsletters, prayer requests and helpful links. Worship will include online worship and sermon-by-phone.
+- Existing site uses Simple Calendar. Added separate read-only Calendar sync, local cached public events, six-event homepage list and /events/ list. Existing calendar ID and API key still need configuration; live API and Astro testing pending. No deployment or scheduled refresh yet.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

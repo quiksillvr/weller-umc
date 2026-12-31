@@ -1,0 +1,68 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+type Event = { title: string; start: string; end: string; allDay: boolean };
+const path = join(process.cwd(), '.cache', 'weller-calendar', 'events.json');
+const tz = 'America/New_York';
+const now = new Date();
+const today = new Intl.DateTimeFormat('en-CA', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).format(now);
+let events: Event[] = [];
+let ready = false;
+if (existsSync(path)) {
+  try {
+    const cache = JSON.parse(readFileSync(path, 'utf8'));
+    const age = now.getTime() - Date.parse(cache.updatedAt);
+    if (cache.version !== 1 || !Array.isArray(cache.events) || !Number.isFinite(age) || age > 48 * 3600000) throw new Error('Calendar cache unavailable or stale');
+    events = cache.events.filter((e: Event) => typeof e.title === 'string' && typeof e.start === 'string' && typeof e.end === 'string' && (e.allDay ? e.end > today : Date.parse(e.end) > now.getTime()));
+    ready = true;
+  } catch {
+    console.warn('Weller calendar cache unavailable or stale; showing current website link.');
+  }
+}
+const displayed = full ? events : events.slice(0, 6);
+function eventDate(event: Event, end = false) {
+  const value = end ? event.end : event.start;
+  return new Date(event.allDay ? value + 'T12:00:00Z' : value);
+}
+const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', {timeZone: tz, ...opts}).format(d);
+function detail(event: Event) {
+  const start = eventDate(event);
+  const day = fmt(start, {weekday: 'long'});
+  if (event.allDay) {
+    const last = new Date(eventDate(event, true).getTime() - 86400000);
+    return eventDate(event).getTime() === last.getTime() ? day + ' · All day' : day + ' · Through ' + fmt(last, {month:'short',day:'numeric'});
+  }
+  const end = eventDate(event, true);
+  const sameDay = fmt(start, {year:'numeric',month:'numeric',day:'numeric'}) === fmt(end, {year:'numeric',month:'numeric',day:'numeric'});
+  const time = (d: Date) => fmt(d, {hour:'numeric',minute:'2-digit'});
+  return day + ' · ' + time(start) + ' – ' + (sameDay ? '' : fmt(end, {month:'short',day:'numeric'}) + ' ') + time(end);
+}
+---
+<section id="events" class:list={['events-section', 'wrap', {'events-full': full}]} aria-labelledby="events-title">
+  <p class="eyebrow">Mark your calendar</p>
+  {full ? <h1 id="events-title">Church calendar</h1> : <h2 id="events-title">Upcoming at Weller</h2>}
+  <p class="intro">Come worship, connect and share life with us.</p>
+  {ready && displayed.length > 0 ? (
+    <ul class="events-list">
+      {displayed.map(event => (
+        <li class="event-row">
+          <div class="event-date" aria-hidden="true">
+            <span>{fmt(eventDate(event), {month:'short'})}</span>
+            <strong>{fmt(eventDate(event), {day:'numeric'})}</strong>
+          </div>
+          <div class="event-info">
+            <h3>{event.title}</h3>
+            <p><time datetime={event.start}>{fmt(eventDate(event), {month:'long',day:'numeric',year:'numeric'})}</time> · {detail(event)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="events-empty">{ready ? 'No upcoming events are listed at this time.' : 'Our new calendar is not available yet. Please check the current church website for upcoming events.'}</p>
+  )}
+  {!full && <a class="button" href={import.meta.env.BASE_URL + 'events/'}>View full church calendar <span aria-hidden="true">→</span></a>}
+  {(!ready || full) && <p class="events-note"><a href="https://wellerchurch.com/">Current church website and calendar</a></p>}
+  {ready && <p class="events-note">Times shown in Eastern Time. Schedule subject to change.</p>}
+</section>
