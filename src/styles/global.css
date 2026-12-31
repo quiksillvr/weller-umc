@@ -139,3 +139,20 @@ h3 { font-size: 1.35rem; }
 .events-note { font-size: .85rem; }
 .events-empty { max-width: 40rem; }
 .events-full h1 { font-size: clamp(2.4rem,5vw,4rem); }
+
+/* Native, keyboard-accessible add-to-calendar disclosure. */
+.event-info { flex: 1; }
+.event-calendar { flex: 0 0 auto; color: var(--royal-purple); font-size: .85rem; }
+.event-calendar summary { display: flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; list-style: none; font-weight: 650; padding: .35rem .6rem; border: 1px solid #d3c2e4; border-radius: .55rem; }
+.event-calendar summary::-webkit-details-marker { display: none; }
+.event-calendar summary:hover { background: var(--lavender); }
+.event-calendar summary:focus-visible { outline: 3px solid var(--royal-purple); outline-offset: 3px; }
+.event-calendar[open] .calendar-chevron { transform: rotate(180deg); }
+.calendar-options { display: grid; margin-top: .35rem; gap: .15rem; padding: .35rem; background: var(--white); border: 1px solid #d3c2e4; border-radius: .55rem; }
+.calendar-options a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding: .35rem .5rem; text-decoration: none; border-radius: .25rem; }
+.calendar-options a:hover { background: var(--lavender); text-decoration: underline; }
+@media (max-width: 650px) {
+  .event-row { display: grid; grid-template-columns: 68px minmax(0, 1fr); }
+  .event-date { align-self: start; }
+  .event-calendar { grid-column: 2; justify-self: start; max-width: 100%; }
+}
