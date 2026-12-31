@@ -1,3 +1,4 @@
 # Install in a dedicated virtual environment.
 Pillow>=12
 python-dotenv>=1,<2
+pillow-heif>=1.7,<2

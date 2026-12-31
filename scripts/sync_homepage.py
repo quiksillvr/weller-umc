@@ -21,10 +21,14 @@ import warnings
 
 from PIL import Image, ImageOps
 from dotenv import load_dotenv
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://www.googleapis.com/drive/v3/files"
-FORMATS = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}
+FORMATS = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif",
+           "image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence"}
 MAX_BYTES = 60 * 1024 * 1024
 VERSION = 1
 COLLECTIONS = ("homepage", "worship", "fellowship", "outreach")
@@ -146,7 +150,9 @@ def optimize(data, destination):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(io.BytesIO(data)) as source:
-            source.seek(0)  # Animated GIFs become still photographs.
+            if source.format == "GIF":
+                source.seek(0)  # Animated GIFs become still photographs.
+            # For HEIF, preserve the primary image selected by the decoder.
             image = ImageOps.exif_transpose(source).convert("RGBA")
             image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
             rgb = Image.new("RGB", image.size, "#f8f5ec")
