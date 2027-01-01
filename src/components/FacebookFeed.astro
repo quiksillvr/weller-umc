@@ -1,0 +1,55 @@
+---
+const facebook = 'https://www.facebook.com/WellerUMC';
+---
+<section class="facebook-section wrap" aria-labelledby="facebook-title">
+  <div class="facebook-copy">
+    <p class="eyebrow">Stay connected</p>
+    <h2 id="facebook-title">What's happening at Weller</h2>
+    <p class="intro">Follow along with church news, photographs, announcements and special events on Facebook.</p>
+    <a class="button" href={facebook} target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1877f2"/><path d="M18.5 30V18h4l.6-4.5h-4.6v-3c0-1.3.4-2.1 2.3-2.1H23v-4a24 24 0 0 0-3.4-.3c-3.4 0-5.7 2-5.7 5.9v3.5h-4V18h4v12" fill="white"/></svg>
+      Follow Weller on Facebook <span aria-hidden="true">↗</span>
+    </a>
+    <p class="facebook-events-link"><a href={facebook + '/events/'} target="_blank" rel="noopener noreferrer">See Facebook events ↗</a></p>
+    <p class="facebook-note">The embedded feed is provided by Facebook. If it is unavailable or blocked by your browser, use the links above.</p>
+  </div>
+  <div class="facebook-feed" data-facebook-feed data-page={facebook}>
+    <iframe title="Weller United Methodist Church Facebook posts" data-facebook-frame loading="lazy" referrerpolicy="strict-origin-when-cross-origin" height="500" hidden></iframe>
+    <noscript><p>Visit <a href={facebook}>Weller on Facebook</a> to see recent posts.</p></noscript>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-facebook-feed]').forEach(container => {
+    const frame = container.querySelector<HTMLIFrameElement>('[data-facebook-frame]');
+    const page = container.dataset.page;
+    if (!frame || !page) return;
+    let previousWidth = 0;
+    const render = () => {
+      const width = Math.min(500, Math.floor(container.clientWidth));
+      if (width < 180 || width === previousWidth) return;
+      previousWidth = width;
+      const params = new URLSearchParams({
+        href: page,
+        tabs: 'timeline',
+        width: String(width),
+        height: '500',
+        small_header: 'true',
+        adapt_container_width: 'true',
+        hide_cover: 'true',
+        show_facepile: 'false',
+      });
+      frame.width = String(width);
+      frame.src = 'https://www.facebook.com/plugins/page.php?' + params.toString();
+      frame.hidden = false;
+    };
+    render();
+    let timer: ReturnType<typeof setTimeout>;
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(render, 250);
+      });
+      observer.observe(container);
+    }
+  });
+</script>

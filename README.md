@@ -101,4 +101,8 @@ The About page introduces Weller's faith and community. The History page include
 
 The Cemetery page links to Find a Grave, historical sources, the neighboring Blue Ridge Cemetery boundary map and the 1942 map PDF in Google Drive. The PDF is linked, not imported by the photo sync. Configure GOOGLE_DRIVE_CEMETERY_FOLDER_ID in the ignored .env and run npm run sync:drive -- --collection cemetery. This optional collection uses the same gallery, natural filename ordering and image optimization as History. Only publish photos with permission; replace third-party reference images with approved original photos before launch. Confirm anonymous PDF access and current office contact information, policies and plot availability with church staff.
 
+## Facebook updates
+
+The homepage embeds Weller's public Facebook Page timeline using Meta's Page Plugin iframe (no Graph API key, access token or SDK). The feed is lazy loaded, sized to its container and capped at 500 px wide, and the direct Page and Events links remain available even if browser privacy settings or Facebook restrictions prevent the embed from displaying. Facebook receives a browser request when the embed loads; review third-party content/privacy requirements before launch. The embed depends on Meta's service and does not store posts in the repository. Verify on desktop/mobile and while signed out of Facebook.
+
 See PROJECT_STATUS.md for decisions and remaining work.

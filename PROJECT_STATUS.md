@@ -73,6 +73,8 @@
 
 - Owner approved History PDF link. Added Cemetery page covering Weller family heritage, Civil War veterans and Heffner memorial, Find a Grave listing, visitor directions, independent Blue Ridge Cemetery, historical 1942 map PDF link and contact information. The church's existing history identifies the elder Jacob Weller as first burial; the historical society confirms the younger Jacob rests beside his father. Attributed the first-burial account rather than asserting it without qualification. Added optional Cemetery image collection and gallery eyebrow. Folder contains nine images and one PDF; photo contents, publication rights and anonymous PDF access not verified. Some filenames suggest third-party cemetery photographs; replace or secure permission before publication. Existing contact number from church information should be confirmed; no pricing, hours or plot availability invented. Local build/visual testing pending.
 
+- Added a homepage Facebook updates section below Upcoming Events with Meta's public Page Plugin timeline iframe, responsive width, lazy loading and always-visible direct Facebook Page and Events links. No tokens, API keys or new dependencies. Facebook receives third-party requests when loaded. Verify public timeline renders locally and on hosted site, logged out and on mobile; Meta restrictions or privacy blockers may prevent the feed. No live deployment.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

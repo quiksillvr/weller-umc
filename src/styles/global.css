@@ -313,3 +313,14 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
 .cemetery-resource .button { margin-top: .5rem; }
 .cemetery-file-note { font-size: .8rem; margin-top: .65rem; }
 .cemetery-page .history-intro .fellowship-event-links { margin-top: 1.2rem; }
+
+/* Homepage Facebook timeline */
+.facebook-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,500px); gap: clamp(1.5rem,4vw,3rem); align-items: start; padding-block: 3rem 4rem; border-top: 1px solid #e5d9c4; }
+.facebook-copy { align-self: center; min-width: 0; }
+.facebook-copy .button { gap: .65rem; }
+.facebook-feed { min-width: 0; width: 100%; max-width: 500px; }
+.facebook-feed iframe { display: block; max-width: 100%; border: 0; border-radius: .75rem; background: white; }
+.facebook-feed iframe[hidden] { display: none; }
+.facebook-note { max-width: 34rem; font-size: .85rem; }
+.facebook-events-link { color: var(--royal-purple); font-weight: 600; }
+@media(max-width: 760px) { .facebook-section { grid-template-columns: minmax(0,1fr); padding-block: 2rem 3rem; } .facebook-copy { align-self: start; } }
