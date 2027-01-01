@@ -1,0 +1,40 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+type Entry = {id: string; name: string; issue: string | null; resourceKey?: string};
+const path = join(process.cwd(), '.cache', 'weller-newsletters', 'index.json');
+let entries: Entry[] = [];
+if (existsSync(path)) {
+  const index = JSON.parse(readFileSync(path, 'utf8'));
+  if (index.version !== 1 || !Array.isArray(index.entries)) throw new Error('Invalid newsletter index');
+  entries = index.entries.filter((e: Entry) => /^[A-Za-z0-9_-]+$/.test(e.id) && typeof e.name === 'string' && (e.issue === null || /^20\d{2}-(0[1-9]|1[0-2])$/.test(e.issue)));
+}
+const dated = entries.filter(e => e.issue !== null).sort((a,b) => b.issue!.localeCompare(a.issue!) || a.name.localeCompare(b.name));
+const latest = dated[0]?.issue;
+const featured = dated.filter(e => e.issue === latest);
+const years = [...new Set(dated.map(e => e.issue!.slice(0,4)))];
+const undated = entries.filter(e => e.issue === null);
+const label = (issue: string) => new Intl.DateTimeFormat('en-US', {month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(issue + '-01T00:00:00Z'));
+const url = (e: Entry) => 'https://drive.google.com/file/d/' + e.id + '/view' + (e.resourceKey && /^[A-Za-z0-9_-]+$/.test(e.resourceKey) ? '?resourcekey=' + e.resourceKey : '');
+const variants = (issue: string) => dated.filter(e => e.issue === issue).length > 1;
+---
+<section class="worship-section newsletter-section" aria-labelledby="newsletter-heading">
+  <p class="eyebrow">News from our church family</p>
+  <h2 id="newsletter-heading">Tidings of Weller</h2>
+  <p class="intro">Read our church newsletters for announcements, stories and opportunities to connect.</p>
+  {latest && <article class="newsletter-feature">
+    <p class="eyebrow">Latest dated edition</p>
+    <h3>{label(latest)}</h3>
+    {featured.map(e => <a class="button light" href={url(e)} target="_blank" rel="noopener noreferrer">{featured.length > 1 ? e.name : 'Read the newsletter (PDF)'} <span aria-hidden="true">↗</span></a>)}
+  </article>}
+  {entries.length === 0 ? <p>No newsletters are listed yet. Please contact the church office for the latest edition.</p> :
+  <>
+    {years.length > 0 && <h3 class="newsletter-archive-title">Newsletter archive</h3>}
+    {years.map((year, i) => <details class="newsletter-year" open={i === 0}>
+      <summary>{year} <span>{dated.filter(e => e.issue!.startsWith(year)).length} PDFs</span></summary>
+      <ul>{dated.filter(e => e.issue!.startsWith(year)).map(e => <li><a href={url(e)} target="_blank" rel="noopener noreferrer">{label(e.issue!)} {variants(e.issue!) && <small>— {e.name}</small>} <span aria-hidden="true">↗</span><span class="mission-sr"> (PDF, new tab)</span></a></li>)}</ul>
+    </details>)}
+    {undated.length > 0 && <details class="newsletter-year"><summary>Other editions <span>{undated.length} PDFs</span></summary><ul>{undated.map(e => <li><a href={url(e)} target="_blank" rel="noopener noreferrer">{e.name} <span aria-hidden="true">↗</span></a></li>)}</ul></details>}
+    <p class="events-note">PDFs open in Google Drive in a new tab. Editions are grouped by the date in their filename.</p>
+  </>}
+</section>

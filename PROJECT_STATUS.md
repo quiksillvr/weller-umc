@@ -75,6 +75,8 @@
 
 - Added a homepage Facebook updates section below Upcoming Events with Meta's public Page Plugin timeline iframe, responsive width, lazy loading and always-visible direct Facebook Page and Events links. No tokens, API keys or new dependencies. Facebook receives third-party requests when loaded. Verify public timeline renders locally and on hosted site, logged out and on mobile; Meta restrictions or privacy blockers may prevent the feed. No live deployment.
 
+- Owner confirmed Facebook feed works. Added Resources page with Tidings of Weller newsletter archive, newest dated edition, collapsible year groups, undated group, faith resources and links to Worship, Events, Outreach and Contact. Newsletter Drive folder contains 70 PDFs, including duplicate-month variants and four filenames missing a year. No Drive files renamed or deleted; older month-year names parse automatically. Use existing API key with new sync:newsletters metadata cache; links depend on public Drive access. No PDF contents copied, reviewed for publication or added to GitHub. Sermon PDFs remain separate. Local tests, filename cleanup, signed-out PDF access and content review pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

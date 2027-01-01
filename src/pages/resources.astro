@@ -1,4 +1,29 @@
 ---
-import InteriorLayout from '../layouts/InteriorLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterArchive from '../components/NewsletterArchive.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const links = [
+  {title:'Prayer requests', text:'Reach out to our church office to share a prayer request.', href:base+'contact/', action:'Contact the church'},
+  {title:'Online worship', text:'Watch services and revisit messages from Weller.', href:base+'worship/', action:'Worship with us'},
+  {title:'Church calendar', text:'Find upcoming gatherings, services and special events.', href:base+'events/', action:'View the calendar'},
+  {title:'United Methodist resources', text:'Explore our denomination, its beliefs and resources for growing in faith.', href:'https://www.umc.org/', action:'Explore UMC resources'},
+  {title:'Daily devotions', text:'Find encouragement and reflection through The Upper Room.', href:'https://www.upperroom.org/', action:'Visit The Upper Room'},
+  {title:'Community outreach', text:'Learn about opportunities to serve our neighbors.', href:base+'outreach/', action:'Explore outreach'},
+];
 ---
-<InteriorLayout title="Resources" intro="Newsletters, prayer requests and helpful links." links={[]} />
+<BaseLayout title="Resources | Weller United Methodist Church">
+  <main id="main" class="wrap history-page">
+    <section class="history-intro">
+      <p class="eyebrow">Grow in your faith</p>
+      <h1>Resources</h1>
+      <p class="intro">Helpful information, spiritual resources and ways to stay connected with Weller.</p>
+    </section>
+    <NewsletterArchive />
+    <section class="worship-section" aria-labelledby="faith-resources">
+      <h2 id="faith-resources">Faith &amp; community resources</h2>
+      <div class="fellowship-activities">
+        {links.map(link => <article class="fellowship-activity"><h3>{link.title}</h3><p>{link.text}</p><a class="mission-link" href={link.href}>{link.action} →</a></article>)}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
