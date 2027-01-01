@@ -1,8 +1,8 @@
 ---
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-interface Props { collection: 'worship' | 'fellowship' | 'outreach' | 'history' | 'cemetery'; title: string; }
-const { collection, title } = Astro.props;
+interface Props { collection: 'worship' | 'fellowship' | 'outreach' | 'history' | 'cemetery'; title: string; eyebrow?: string; }
+const { collection, title, eyebrow = 'Life at Weller' } = Astro.props;
 const publicDir = join(process.cwd(), 'public');
 const folder = 'images/approved/' + collection + '/';
 const manifestPath = join(publicDir, folder, 'manifest.json');
@@ -20,7 +20,7 @@ if (existsSync(manifestPath)) {
 const id = 'gallery-' + collection;
 ---
 <section class="gallery-section" id={id} aria-labelledby={id + '-title'} data-photo-gallery>
-  <p class="eyebrow">Life at Weller</p>
+  <p class="eyebrow">{eyebrow}</p>
   <h2 id={id + '-title'}>{title}</h2>
   {photos.length > 0 ? (
     <>

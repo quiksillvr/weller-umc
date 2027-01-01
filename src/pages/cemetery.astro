@@ -1,4 +1,84 @@
 ---
-import InteriorLayout from '../layouts/InteriorLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const directions = 'https://www.google.com/maps/search/?api=1&query=101+N+Altamont+Ave+Thurmont+MD+21788';
+const records = 'https://www.findagrave.com/cemetery/81757/wellers-united-brethren-cemetery';
+const historicMap = 'https://drive.google.com/file/d/1ziiR0nwBvnFgq-2wAaN6E_VACfooSnb5/view';
 ---
-<InteriorLayout title="Weller Cemetery" intro="Information about Weller Cemetery." links={[]} />
+<BaseLayout title="Weller Cemetery | Weller United Methodist Church">
+  <main id="main" class="wrap history-page cemetery-page">
+    <section class="history-intro">
+      <p class="eyebrow">Remembering generations · Established 1830</p>
+      <h1>Weller Cemetery</h1>
+      <p class="intro">A peaceful resting place on the hill beside Weller United Methodist Church, honoring generations of families and preserving the heritage of Thurmont, Maryland.</p>
+      <div class="fellowship-event-links">
+        <a class="button" href={records}>Search burial records <span aria-hidden="true">→</span></a>
+        <a class="mission-link" href={directions}>Get directions <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="history-founders" aria-labelledby="heritage-heading">
+      <div>
+        <p class="eyebrow">Our heritage</p>
+        <h2 id="heritage-heading">The Weller family</h2>
+        <p>Weller's cemetery dates to the founding of the church in 1830, when local blacksmith Jacob Weller donated land for the congregation. According to the church's historical account, his father, also named Jacob Weller, died in 1831 and was the first person buried here. The younger Jacob died in 1846 and rests beside his father.</p>
+        <p><a href={base + 'about/history/'}>Explore our church history →</a></p>
+        <p class="timeline-sources"><a href="https://www.thurmonthistoricalsociety.org/explore/historical-figures/">Thurmont Historical Society</a> · <a href="https://wellerchurch.com/about/our-history/">Original church history</a></p>
+      </div>
+      <aside class="cemetery-info" aria-labelledby="visit-heading">
+        <p class="eyebrow">Plan a visit</p>
+        <h2 id="visit-heading">Visiting Weller</h2>
+        <address>101 N. Altamont Avenue<br />Thurmont, MD 21788</address>
+        <p>Find the cemetery beside Weller United Methodist Church.</p>
+        <a class="mission-link" href={directions}>Directions to Weller →</a>
+        <p class="cemetery-neighbor"><strong>Looking for Blue Ridge Cemetery?</strong> The neighboring cemetery at 121 N. Altamont Avenue is independently operated. Consult its <a href="https://www.blueridgecemetery.com/Cemetery_Map/cemetery_map.html">boundary map</a> or <a href="https://www.blueridgecemetery.com/index.html">website</a> for its own records and arrangements.</p>
+      </aside>
+    </section>
+    <section class="worship-section" aria-labelledby="veterans-heading">
+      <p class="eyebrow">Honoring those who served</p>
+      <h2 id="veterans-heading">Civil War heritage</h2>
+      <p>Among those resting at Weller are veterans of the Civil War, including members of the Potomac Home Brigade and other Maryland regiments.</p>
+      <div class="fellowship-activities">
+        <article class="fellowship-activity">
+          <h3>First Lieutenant John Willman</h3>
+          <p>A member of the 1st Potomac Home Brigade Infantry, Willman died from wounds sustained at Gettysburg in 1863. Local historical research records his burial at Weller.</p>
+          <a class="mission-link" href="https://civilwarpotomac.wordpress.com/2016/11/18/dispatch-from-the-field-cemetery-visits-in-northern-frederick-county-pt-2/">Read the historical field notes →</a>
+        </article>
+        <article class="fellowship-activity">
+          <h3>J. Edward Heffner memorial</h3>
+          <p>A monument erected by Heffner's wife honors unknown Civil War dead. Heffner served in the 6th Maryland Infantry; the monument is a memorial rather than his burial site.</p>
+          <a class="mission-link" href="https://www.nationalwarmemorialregistry.org/memorials/j-edward-heffner-civil-war-unknown-dead-memorial/">Explore the memorial registry →</a>
+        </article>
+      </div>
+    </section>
+    <section class="worship-section" aria-labelledby="records-heading">
+      <p class="eyebrow">Explore your family history</p>
+      <h2 id="records-heading">Burial records &amp; cemetery maps</h2>
+      <div class="fellowship-activities">
+        <article class="cemetery-resource">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+          <h3>Find a Grave</h3>
+          <p>Search the Weller's United Brethren Cemetery listing, also known as Hill Cemetery, for contributed memorials and headstone photographs. Contact the church to confirm official burial information.</p>
+          <a class="button" href={records}>Search memorials →</a>
+        </article>
+        <article class="cemetery-resource">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>
+          <h3>1942 cemetery map</h3>
+          <p>View a historical map from the church's cemetery collection. It is an archival reference, not a current plot availability or boundary survey.</p>
+          <a class="button" href={historicMap} target="_blank" rel="noopener noreferrer">View historical map (PDF) <span aria-hidden="true">↗</span></a>
+          <p class="cemetery-file-note">Approximately 0.5 MB · Opens in Google Drive.</p>
+        </article>
+      </div>
+    </section>
+    <PhotoGallery collection="cemetery" title="Weller Cemetery in pictures" eyebrow="Remembering generations" />
+    <section class="history-bicentennial" aria-labelledby="inquiries-heading">
+      <p class="eyebrow">We're here to help</p>
+      <h2 id="inquiries-heading">Cemetery inquiries</h2>
+      <p>For burial arrangements, cemetery regulations, plot information or help with historical records, please contact the church office. We welcome questions from families and researchers.</p>
+      <div class="fellowship-event-links">
+        <a class="button light" href="tel:+13012712802">Call (301) 271-2802</a>
+        <a class="button fellowship-calendar-link" href={base + 'contact/'}>Contact Weller →</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

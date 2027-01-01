@@ -97,4 +97,8 @@ The Worship page uses the shared layout and links to the regular services calend
 
 The About page introduces Weller's faith and community. The History page includes a responsive historical timeline, source links, founding trustees, a bicentennial invitation and the existing reusable PhotoGallery. Set GOOGLE_DRIVE_HISTORY_FOLDER_ID in the ignored .env to the approved History folder and run npm run sync:drive -- --collection history. With no manifest the gallery displays an empty-state message. Photos use natural filename order, so use chronological prefixes and descriptive filenames or Drive descriptions. Obtain permission for archival photos before sharing. The optional collection is skipped if unconfigured; existing photo collections are unchanged. Timeline images may be matched to milestones later once dates and permissions are verified.
 
+## Cemetery
+
+The Cemetery page links to Find a Grave, historical sources, the neighboring Blue Ridge Cemetery boundary map and the 1942 map PDF in Google Drive. The PDF is linked, not imported by the photo sync. Configure GOOGLE_DRIVE_CEMETERY_FOLDER_ID in the ignored .env and run npm run sync:drive -- --collection cemetery. This optional collection uses the same gallery, natural filename ordering and image optimization as History. Only publish photos with permission; replace third-party reference images with approved original photos before launch. Confirm anonymous PDF access and current office contact information, policies and plot availability with church staff.
+
 See PROJECT_STATUS.md for decisions and remaining work.

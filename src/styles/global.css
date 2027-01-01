@@ -304,3 +304,12 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
   .timeline-entry, .timeline-entry:nth-child(even) { width: 100%; padding: 0 0 0 2rem; justify-self: stretch; }
   .timeline-entry::before, .timeline-entry:nth-child(even)::before { left: 9px; right: auto; transform: translateX(-50%); }
 }
+
+/* Cemetery visitor information */
+.cemetery-info, .cemetery-resource { border: 1px solid #e5d9c4; border-radius: 1rem; padding: clamp(1.25rem,3vw,1.75rem); background: #fffdf8; }
+.cemetery-info address { font-style: normal; font-weight: 600; }
+.cemetery-neighbor { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5d9c4; font-size: .9rem; }
+.cemetery-resource svg { color: var(--royal-purple); margin-bottom: .6rem; }
+.cemetery-resource .button { margin-top: .5rem; }
+.cemetery-file-note { font-size: .8rem; margin-top: .65rem; }
+.cemetery-page .history-intro .fellowship-event-links { margin-top: 1.2rem; }
