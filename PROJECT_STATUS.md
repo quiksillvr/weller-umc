@@ -79,6 +79,8 @@
 
 - Owner visually approved Resources. Added Contact page with address, office phone and emails, office hours from October 2026 Tidings of Weller (Tue/Thu 8–4:30; Wed 8–11:30), Sunday worship times, lazy-loaded Google Maps iframe and directions fallback, prayer request email/phone and social/newsletter links. No web form or stored prayer details. Homepage visit CTA now links to Contact; Resources prayer card links to prayer section. Confirm office details, map display, visitor links and privacy requirements before launch. Local build and visual testing pending. Give Online remains the final main page.
 
+- Owner visually approved Contact. Implemented final Give Online page with existing Tithe.ly destination linked by https://wellerchurch.com/give/ (general giving portal https://tithe.ly/give_new/www/), instructions to verify the church name and location before payment, Sunday offering envelopes and church-office contact for mailed gifts. No payment form, account credentials, transactions, new provider or external scripts. Before launch, confirm the church-specific Tithe.ly giving URL with the treasurer and verify the organization displayed at the destination; mailing instructions also need confirmation. Local visual/build testing pending. All main pages implemented; next phase is polish, QA and staging.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
