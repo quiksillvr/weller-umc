@@ -83,6 +83,8 @@
 
 - Owner visually approved Give Online; all main pages now visually reviewed where reported. Replaced prototype footer with responsive four-column shared footer, approved logo, Sunday worship and address, directions, internal quick links, contact links and Facebook/YouTube. Removed obsolete WordPress homepage fallback from calendar; missing photographs now show neutral Life at Weller text. Added keyboard focus outline for newsletter archive summaries. Retained original historical citations intentionally (archive and update before WordPress retirement); kept noindex,nofollow staging protection unchanged. No new dependencies or API keys, no live deployment. Footer local visual/build check pending.
 
+- Owner visually approved footer. Added page-specific SEO metadata for 11 HTML routes, Open Graph/X metadata, opt-in canonical URLs, production Church structured data, static sitemap and robots endpoints, and optional 1200x630 social-photo preparation script using existing Pillow. Production domain assumed to remain https://wellerchurch.com/. Staging and dev remain noindex by default; production opt-in requires PUBLIC_SITE_INDEXABLE=true at build and dev cannot enable it. No launch, Search Console submission, indexing or hosting changes performed. Choose approved social photo and carry it into deployment; test generated HTML, image rendering and sitemap locally; after launch verify social previews and legacy redirects. Added Node tests; full local build/test pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

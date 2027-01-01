@@ -3,19 +3,60 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { approvedMedia } from '../services/approvedMedia';
+import { SITE, SITE_NAME, descriptionFor, isIndexable, canonicalFor, normalizePath } from '../services/seo.mjs';
 const faviconSvg = approvedMedia('favicon.svg');
 const faviconPng = approvedMedia('favicon.png');
 const faviconIco = approvedMedia('favicon.ico');
 const appleIcon = approvedMedia('apple-touch-icon.png');
-const { title = 'Weller United Methodist Church' } = Astro.props;
+const { title = SITE_NAME + ' | Thurmont, Maryland' } = Astro.props;
+const path = normalizePath(Astro.url.pathname);
+const description = descriptionFor(path);
+const indexable = isIndexable(import.meta.env.PUBLIC_SITE_INDEXABLE, import.meta.env.DEV);
+const canonical = canonicalFor(path);
+const photo = approvedMedia('social-share.jpg');
+const imagePath = photo || approvedMedia('weller-full-logo.png', 'weller-horizontal-logo.png');
+const image = imagePath ? new URL(imagePath, indexable ? SITE : Astro.url).href : undefined;
+const imageAlt = photo ? 'Life at Weller United Methodist Church' : SITE_NAME + ' logo';
+const church = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  '@id': SITE + '#church',
+  name: SITE_NAME,
+  url: SITE,
+  telephone: '+1-301-271-2802',
+  address: {
+    '@type': 'PostalAddress', streetAddress: '101 N. Altamont Avenue',
+    addressLocality: 'Thurmont', addressRegion: 'MD', postalCode: '21788', addressCountry: 'US'
+  },
+  sameAs: ['https://www.facebook.com/WellerUMC', 'https://www.youtube.com/channel/UC1oansAfsUu6KHm2FbdMWew'],
+  ...(image ? { image } : {}),
+};
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="A welcoming church community in Thurmont, Maryland." />
+    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    <meta name="description" content={description} />
+    {indexable && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {indexable && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta property="og:image:alt" content={imageAlt} />}
+    {photo && <meta property="og:image:type" content="image/jpeg" />}
+    {photo && <meta property="og:image:width" content="1200" />}
+    {photo && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={photo ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+    {image && <meta name="twitter:image:alt" content={imageAlt} />}
+    {indexable && path === '/' && <script type="application/ld+json" set:html={JSON.stringify(church).replace(/</g, '\\u003c')} />}
     {faviconIco && <link rel="icon" type="image/x-icon" href={faviconIco} />}
     {faviconPng && <link rel="icon" type="image/png" href={faviconPng} />}
     {faviconSvg && <link rel="icon" type="image/svg+xml" href={faviconSvg} />}
