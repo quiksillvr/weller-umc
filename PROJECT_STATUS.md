@@ -65,6 +65,8 @@
 - Added Worship page with regular 8:30 AM traditional and 10:30 AM contemporary services, address, calendar link, public YouTube/Facebook links and click-to-call sermon number. Sources: existing homepage and Baltimore-Washington Conference online worship directory; verify current social destinations before launch.
 - Added reusable manifest-driven PhotoGallery with lazy-loaded thumbnails, native modal dialog, contained full-image viewing, keyboard arrows/Escape, swipe navigation and focus restoration. Existing approved media stays local, no new dependencies. Homepage Life at Weller titles link to their respective pages. Local build, mobile and social link testing pending.
 
+- Owner visually approved Worship. Added Fellowship page with activity examples from existing public church information and reusable manifest-driven gallery for the 44-photo Fellowship collection. Links to Facebook Events (WellerUMC page handle from church publications; exact Events tab needs manual verification) and synchronized church calendar instead of a Facebook feed, as requested. No new API or credentials. Local build and visual test pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
