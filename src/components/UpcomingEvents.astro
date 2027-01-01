@@ -4,6 +4,7 @@ interface Props { full?: boolean }
 const { full = false } = Astro.props;
 type Event = { title: string; start: string; end: string; allDay: boolean };
 const tz = 'America/New_York';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { ready, events } = loadCalendar();
 const displayed = full ? events : events.slice(0, 6);
 function eventDate(event: Event, end = false) {
@@ -67,9 +68,9 @@ function detail(event: Event) {
       ))}
     </ul>
   ) : (
-    <p class="events-empty">{ready ? 'No upcoming events are listed at this time.' : 'Our new calendar is not available yet. Please check the current church website for upcoming events.'}</p>
+    <p class="events-empty">{ready ? 'No upcoming events are listed at this time.' : 'The calendar is temporarily unavailable. Please contact the church office or check Facebook for upcoming events.'}</p>
   )}
   {!full && <a class="button" href={import.meta.env.BASE_URL + 'events/'}>View full church calendar <span aria-hidden="true">→</span></a>}
-  {(!ready || full) && <p class="events-note"><a href="https://wellerchurch.com/">Current church website and calendar</a></p>}
+  {!ready && <p class="events-note"><a href={base + 'contact/'}>Contact the church office</a> · <a href="https://www.facebook.com/WellerUMC/events/" target="_blank" rel="noopener noreferrer">Facebook events ↗</a></p>}
   {ready && <p class="events-note">Times shown in Eastern Time. Schedule subject to change.</p>}
 </section>

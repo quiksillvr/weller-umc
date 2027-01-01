@@ -28,7 +28,7 @@ const stories = [
       <div class="stories">
         {stories.map(story => (
           <article class="story">
-            <ChurchPhoto file={story.file} collection={story.collection} alt={story.alt} placeholder="Church photography to come" className={story.className} />
+            <ChurchPhoto file={story.file} collection={story.collection} alt={story.alt} placeholder="Life at Weller" className={story.className} />
             <h3><a class="story-title-link" href={import.meta.env.BASE_URL.replace(/\/?$/, '/') + story.collection + '/'}>{story.title} <span aria-hidden="true">→</span></a></h3>
             <p>{story.text}</p>
           </article>

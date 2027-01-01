@@ -81,6 +81,8 @@
 
 - Owner visually approved Contact. Implemented final Give Online page with existing Tithe.ly destination linked by https://wellerchurch.com/give/ (general giving portal https://tithe.ly/give_new/www/), instructions to verify the church name and location before payment, Sunday offering envelopes and church-office contact for mailed gifts. No payment form, account credentials, transactions, new provider or external scripts. Before launch, confirm the church-specific Tithe.ly giving URL with the treasurer and verify the organization displayed at the destination; mailing instructions also need confirmation. Local visual/build testing pending. All main pages implemented; next phase is polish, QA and staging.
 
+- Owner visually approved Give Online; all main pages now visually reviewed where reported. Replaced prototype footer with responsive four-column shared footer, approved logo, Sunday worship and address, directions, internal quick links, contact links and Facebook/YouTube. Removed obsolete WordPress homepage fallback from calendar; missing photographs now show neutral Life at Weller text. Added keyboard focus outline for newsletter archive summaries. Retained original historical citations intentionally (archive and update before WordPress retirement); kept noindex,nofollow staging protection unchanged. No new dependencies or API keys, no live deployment. Footer local visual/build check pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

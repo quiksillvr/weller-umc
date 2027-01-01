@@ -50,9 +50,9 @@ if (!synced && !photos.length && legacy) photos.push({ src: legacy, alt: 'The We
     )}
   </div>
 ) : synced ? (
-  <div class="photo-placeholder hero-photo"><span>Church photography to come</span></div>
+  <div class="photo-placeholder hero-photo"><span>Life at Weller</span></div>
 ) : (
-  <ChurchPhoto file="hero.webp" alt="The Weller church community" placeholder="Approved Weller congregation photo" className="hero-photo" featured />
+  <ChurchPhoto file="hero.webp" alt="The Weller church community" placeholder="Life at Weller" className="hero-photo" featured />
 )}
 <script>
   document.querySelectorAll<HTMLElement>('[data-hero-slideshow]').forEach(root => {

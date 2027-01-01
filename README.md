@@ -113,4 +113,8 @@ Set GOOGLE_DRIVE_NEWSLETTERS_FOLDER_ID in .env to the approved public newsletter
 
 The Contact page uses the office details in the October 2026 church newsletter (confirm with staff before launch), links to phone and email, includes a lazy-loaded Google Maps iframe and external directions link, and shares regular Sunday worship times. Prayer requests use a pre-addressed email link or phone contact, not a stored web form. No new secrets, dependency, mail service or Maps API key are required. Verify the map on the local and hosted site; Google receives a third-party request when the map loads. The Resources prayer link points to the dedicated section and the homepage visit section links to Contact.
 
+## Pre-launch polish
+
+The shared footer now uses the approved logo, address, Sunday worship times, internal navigation, contact links and Facebook/YouTube links. The calendar's unavailable-state links point to Contact and Facebook rather than the old WordPress homepage. Existing history citations to the old site remain intentionally; preserve the original source material and update those links or configure redirects before retiring WordPress. The staging site retains its noindex,nofollow meta directive; it is not access control. Remove it only when the production launch is approved. Review the giving destination, content permissions, current contact details, signed-out PDF/map/social access, mobile layouts and production build before deployment.
+
 See PROJECT_STATUS.md for decisions and remaining work.
