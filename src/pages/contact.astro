@@ -1,4 +1,80 @@
 ---
-import InteriorLayout from '../layouts/InteriorLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const address = '101 N Altamont Ave, Thurmont, MD 21788';
+const place = 'Weller United Methodist Church, ' + address;
+const directions = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place);
+const map = 'https://maps.google.com/maps?q=' + encodeURIComponent(place) + '&z=16&output=embed';
+const office = 'secretary@wellerumc.comcastbiz.net';
+const pastor = 'pastormark1umc@gmail.com';
 ---
-<InteriorLayout title="Contact" intro="Connect with Weller United Methodist Church." links={[]} />
+<BaseLayout title="Contact & Visit | Weller United Methodist Church">
+  <main id="main" class="wrap history-page contact-page">
+    <section class="history-intro">
+      <p class="eyebrow">You're welcome here</p>
+      <h1>Connect with Weller</h1>
+      <p class="intro">Have a question, planning your first visit, or looking for a place to belong? We'd love to hear from you.</p>
+    </section>
+    <section class="contact-grid" aria-labelledby="contact-heading">
+      <div class="contact-card">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-heading">Church office</h2>
+        <address><strong>Weller United Methodist Church</strong><br/>101 N. Altamont Avenue<br/>Thurmont, MD 21788</address>
+        <dl class="contact-details">
+          <dt>Phone</dt>
+          <dd><a href="tel:+13012712802">(301) 271-2802</a></dd>
+          <dt>Church office email</dt>
+          <dd><a href={'mailto:' + office}>{office}</a></dd>
+          <dt>Pastoral inquiries</dt>
+          <dd><a href={'mailto:' + pastor}>{pastor}</a></dd>
+          <dt>Office hours</dt>
+          <dd>Tuesday &amp; Thursday: 8:00 AM – 4:30 PM<br/>Wednesday: 8:00 AM – 11:30 AM</dd>
+        </dl>
+        <p class="contact-note">Please call ahead around holidays or for a visit outside regular office hours.</p>
+        <a class="button" href={'mailto:' + office}>Email the church office →</a>
+      </div>
+      <div class="contact-card contact-map-card">
+        <p class="eyebrow">Find us on the hill</p>
+        <h2>Plan your visit</h2>
+        <iframe title="Map showing Weller United Methodist Church in Thurmont, Maryland" src={map} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a class="button" href={directions} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+        <p class="contact-note">Map provided by Google. Directions open in a new tab.</p>
+      </div>
+    </section>
+    <section class="worship-section" aria-labelledby="sunday-heading">
+      <p class="eyebrow">Come as you are</p>
+      <h2 id="sunday-heading">Join us on Sunday</h2>
+      <div class="service-grid">
+        <article class="service-card lavender"><p class="eyebrow">Sunday mornings</p><p class="service-time">8:30 <span>AM</span></p><h3>Traditional Worship</h3></article>
+        <article class="service-card gold"><p class="eyebrow">Sunday mornings</p><p class="service-time">10:30 <span>AM</span></p><h3>Contemporary Praise Worship</h3></article>
+      </div>
+      <div class="fellowship-event-links">
+        <a class="button" href={base + 'worship/'}>Explore worship at Weller →</a>
+        <a class="mission-link" href={base + 'events/'}>Check the church calendar →</a>
+      </div>
+    </section>
+    <section id="prayer-requests" class="history-bicentennial" aria-labelledby="prayer-heading">
+      <p class="eyebrow">Walking together in faith</p>
+      <h2 id="prayer-heading">How can we pray for you?</h2>
+      <p>Whether you're celebrating a joy or facing a difficult season, we invite you to share your prayer request with the church office. You can also contact the pastor directly.</p>
+      <div class="fellowship-event-links">
+        <a class="button light" href={'mailto:' + office + '?subject=Prayer%20request'}>Email a prayer request →</a>
+        <a class="button fellowship-calendar-link" href="tel:+13012712802">Call the church office</a>
+      </div>
+      <p class="contact-note">The email link opens your email app. For sensitive or confidential matters, please call the church office or speak directly with the pastor.</p>
+    </section>
+    <section class="worship-section" aria-labelledby="connect-heading">
+      <h2 id="connect-heading">Stay connected</h2>
+      <div class="fellowship-activities">
+        <article class="fellowship-activity">
+          <h3>Facebook</h3><p>Follow Weller for news, photos and announcements.</p>
+          <a class="mission-link" href="https://www.facebook.com/WellerUMC" target="_blank" rel="noopener noreferrer">Follow us on Facebook ↗</a>
+        </article>
+        <article class="fellowship-activity">
+          <h3>Tidings of Weller</h3><p>Catch up on news from our church family.</p>
+          <a class="mission-link" href={base + 'resources/'}>Read our newsletters →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

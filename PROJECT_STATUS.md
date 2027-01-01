@@ -77,6 +77,8 @@
 
 - Owner confirmed Facebook feed works. Added Resources page with Tidings of Weller newsletter archive, newest dated edition, collapsible year groups, undated group, faith resources and links to Worship, Events, Outreach and Contact. Newsletter Drive folder contains 70 PDFs, including duplicate-month variants and four filenames missing a year. No Drive files renamed or deleted; older month-year names parse automatically. Use existing API key with new sync:newsletters metadata cache; links depend on public Drive access. No PDF contents copied, reviewed for publication or added to GitHub. Sermon PDFs remain separate. Local tests, filename cleanup, signed-out PDF access and content review pending.
 
+- Owner visually approved Resources. Added Contact page with address, office phone and emails, office hours from October 2026 Tidings of Weller (Tue/Thu 8–4:30; Wed 8–11:30), Sunday worship times, lazy-loaded Google Maps iframe and directions fallback, prayer request email/phone and social/newsletter links. No web form or stored prayer details. Homepage visit CTA now links to Contact; Resources prayer card links to prayer section. Confirm office details, map display, visitor links and privacy requirements before launch. Local build and visual testing pending. Give Online remains the final main page.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

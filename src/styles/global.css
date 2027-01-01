@@ -338,3 +338,17 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
 .newsletter-year ul { margin: 0; padding: 0 1.25rem 1rem; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: .4rem .75rem; }
 .newsletter-year li a { display: block; min-height: 44px; padding: .5rem .7rem; background: var(--cream); border-radius: .4rem; overflow-wrap: anywhere; }
 .newsletter-year li a small { display: block; font-size: .75rem; }
+
+/* Contact and visitor information */
+.contact-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; margin-top: 2rem; align-items: stretch; }
+.contact-card { background: var(--white); border: 1px solid #e5d9c4; border-radius: 1rem; padding: clamp(1.25rem,3vw,2rem); min-width: 0; }
+.contact-card h2 { font-size: clamp(1.8rem,3vw,2.5rem); }
+.contact-card address { font-style: normal; margin-bottom: 1.5rem; }
+.contact-details { margin: 0; display: grid; gap: .3rem; }
+.contact-details dt { font-weight: 700; color: var(--royal-purple); margin-top: .65rem; }
+.contact-details dd { margin: 0; overflow-wrap: anywhere; }
+.contact-details a { color: var(--royal-purple); }
+.contact-map-card iframe { display: block; width: 100%; min-height: 320px; height: 350px; border: 0; border-radius: .65rem; background: var(--lavender); }
+.contact-note { font-size: .85rem; }
+#prayer-requests { scroll-margin-top: 1rem; }
+@media(max-width: 760px) { .contact-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; } .contact-map-card iframe { height: 300px; min-height: 0; } }
