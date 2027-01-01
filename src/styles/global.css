@@ -185,3 +185,58 @@ h3 { font-size: 1.35rem; }
   .site-nav > .nav-give { margin-left: 0; align-self: flex-start; }
   .site-brand-row .brand { flex: 0 1 270px; }
 }
+
+/* Worship page and shared photo galleries */
+.worship-page { padding-block: 3rem 4.5rem; }
+.worship-intro h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+.worship-intro .intro { max-width: 44rem; }
+.worship-section, .gallery-section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e5d9c4; }
+.service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+.service-card { padding: clamp(1.25rem,3vw,2rem); border-radius: 1rem; }
+.service-card .eyebrow { margin-top: 0; }
+.service-card p:last-child { margin-bottom: 0; }
+.service-time { color: var(--royal-purple); font-family: Georgia,serif; font-size: clamp(2.8rem,6vw,4rem); line-height: 1.1; margin: .3rem 0 1rem; }
+.service-time span { font: 650 1rem system-ui,sans-serif; }
+.worship-visit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; }
+.worship-visit a { color: var(--royal-purple); font-weight: 600; }
+.worship-online-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+.worship-online-card { display: flex; flex-direction: column; align-items: flex-start; background: var(--white); border: 1px solid #e5d9c4; border-radius: 1rem; padding: 1.5rem; text-decoration: none; }
+.worship-online-card svg { color: var(--royal-purple); margin-bottom: 1rem; }
+.worship-online-card h3 { margin-bottom: .5rem; }
+.worship-online-card p { margin: 0 0 1rem; }
+.worship-online-card span { margin-top: auto; color: var(--royal-purple); font-weight: 650; }
+.worship-online-card:hover { border-color: var(--royal-purple); }
+.worship-online-card:hover span { text-decoration: underline; }
+.story-title-link { text-decoration: none; }
+.story-title-link:hover { text-decoration: underline; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .85rem; margin-top: 1.5rem; }
+.gallery-thumb { display: block; overflow: hidden; border-radius: .7rem; aspect-ratio: 4 / 3; background: var(--lavender); }
+.gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb:hover { outline: 2px solid var(--royal-purple); outline-offset: 2px; }
+.gallery-dialog { width: min(1100px, calc(100% - 2rem)); max-width: none; max-height: 94dvh; padding: 0; border: 0; border-radius: .8rem; background: #201b28; color: white; overflow: auto; }
+.gallery-dialog::backdrop { background: #0a0711db; }
+.gallery-viewer { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .5rem; padding: .75rem; }
+.gallery-toolbar { display: flex; align-items: center; gap: .8rem; }
+.gallery-toolbar h3 { font-size: 1rem; color: white; margin: 0; flex: 1; }
+.gallery-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gallery-dialog button { display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff80; border-radius: 50%; color: white; background: #59328ae8; font: 1.9rem/1 system-ui,sans-serif; cursor: pointer; }
+.gallery-dialog button[hidden] { display: none; }
+.gallery-dialog button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.gallery-stage { position: relative; display: grid; place-items: center; min-height: 0; touch-action: pan-y pinch-zoom; }
+.gallery-stage img { display: block; width: 100%; height: min(68dvh, 720px); object-fit: contain; }
+.gallery-stage button { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; }
+.gallery-prev { left: .4rem; }
+.gallery-next { right: .4rem; }
+.gallery-description { font-size: .9rem; margin: 0; text-align: center; overflow-wrap: anywhere; }
+html:has(.gallery-dialog[open]) { overflow: hidden; }
+@media(max-width: 760px) {
+  .worship-page { padding-block: 2rem 3rem; }
+  .worship-online-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width: 520px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+  .gallery-dialog { width: calc(100% - .75rem); }
+  .gallery-stage img { height: min(65dvh, 600px); }
+}

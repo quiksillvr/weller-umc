@@ -1,4 +1,55 @@
 ---
-import InteriorLayout from '../layouts/InteriorLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<InteriorLayout title="Worship" intro="Come together in faith, prayer and worship." links={[]} />
+<BaseLayout title="Worship at Weller | Weller United Methodist Church">
+  <main id="main" class="wrap worship-page">
+    <section class="worship-intro">
+      <p class="eyebrow">Come as you are</p>
+      <h1>Worship at Weller</h1>
+      <p class="intro">Join us as we grow together in faith. Whether it's your first visit or you've been part of Weller for years, there's a place for you here.</p>
+    </section>
+    <section class="worship-section" aria-labelledby="sunday-heading">
+      <h2 id="sunday-heading">Join us this Sunday</h2>
+      <div class="service-grid">
+        <article class="service-card lavender">
+          <p class="eyebrow">Sunday mornings</p>
+          <p class="service-time">8:30 <span>AM</span></p>
+          <h3>Traditional Worship</h3>
+          <p>Gather for a time of worship, prayer and reflection.</p>
+        </article>
+        <article class="service-card gold">
+          <p class="eyebrow">Sunday mornings</p>
+          <p class="service-time">10:30 <span>AM</span></p>
+          <h3>Contemporary Praise Worship</h3>
+          <p>Join us in person or online for our praise service.</p>
+        </article>
+      </div>
+      <div class="worship-visit">
+        <div><strong>Weller United Methodist Church</strong><br/>101 N. Altamont Avenue, Thurmont, MD 21788</div>
+        <a href={base + 'events/'}>Check the church calendar for special services and schedule changes →</a>
+      </div>
+    </section>
+    <section class="worship-section" aria-labelledby="online-heading">
+      <p class="eyebrow">Wherever you are</p>
+      <h2 id="online-heading">Worship with us online</h2>
+      <p class="intro">Watch the praise service or revisit past messages. You can also listen to sermons by phone.</p>
+      <div class="worship-online-grid">
+        <a class="worship-online-card" href="https://www.youtube.com/channel/UC1oansAfsUu6KHm2FbdMWew">
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect x="2" y="6" width="28" height="20" rx="6" fill="#d92c2c"/><path d="m13 11 9 5-9 5z" fill="white"/></svg>
+          <h3>YouTube</h3><p>Watch worship and past services.</p><span>Watch on YouTube →</span>
+        </a>
+        <a class="worship-online-card" href="https://www.facebook.com/160880160591687">
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><circle cx="16" cy="16" r="14" fill="#1877f2"/><path d="M18.5 30V18h4l.6-4.5h-4.6v-3c0-1.3.4-2.1 2.3-2.1H23v-4a24 24 0 0 0-3.4-.3c-3.4 0-5.7 2-5.7 5.9v3.5h-4V18h4v12" fill="white"/></svg>
+          <h3>Facebook</h3><p>Connect with Weller and watch services.</p><span>Watch on Facebook →</span>
+        </a>
+        <a class="worship-online-card" href="tel:+12402881302">
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h5l2 7-4 3a19 19 0 0 0 8 8l3-4 7 2v5a5 5 0 0 1-5 5C12 28 4 20 3 8a5 5 0 0 1 5-5z"/></svg>
+          <h3>Sermon by phone</h3><p>Listen without an internet connection.</p><span>240-288-1302 →</span>
+        </a>
+      </div>
+    </section>
+    <PhotoGallery collection="worship" title="Worship in pictures" />
+  </main>
+</BaseLayout>

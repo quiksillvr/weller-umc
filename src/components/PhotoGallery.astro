@@ -1,0 +1,109 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { collection: 'worship' | 'fellowship' | 'outreach' | 'history' | 'cemetery'; title: string; }
+const { collection, title } = Astro.props;
+const publicDir = join(process.cwd(), 'public');
+const folder = 'images/approved/' + collection + '/';
+const manifestPath = join(publicDir, folder, 'manifest.json');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+let photos: {src: string; alt: string}[] = [];
+if (existsSync(manifestPath)) {
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  if (manifest.version !== 1 || !Array.isArray(manifest.photos)) throw new Error('Invalid gallery manifest: ' + collection);
+  photos = manifest.photos.map((photo: {file: string; alt: string}) => {
+    if (!photo || typeof photo.file !== 'string' || !/^[a-z0-9-]+\.webp$/.test(photo.file) || typeof photo.alt !== 'string') throw new Error('Invalid gallery photograph: ' + collection);
+    if (!existsSync(join(publicDir, folder, photo.file))) throw new Error('Missing gallery photograph: ' + collection);
+    return {src: base + folder + photo.file, alt: photo.alt || title};
+  });
+}
+const id = 'gallery-' + collection;
+---
+<section class="gallery-section" id={id} aria-labelledby={id + '-title'} data-photo-gallery>
+  <p class="eyebrow">Life at Weller</p>
+  <h2 id={id + '-title'}>{title}</h2>
+  {photos.length > 0 ? (
+    <>
+      <p class="gallery-intro">{photos.length} {photos.length === 1 ? 'photograph' : 'photographs'} · Select a photo to see it larger.</p>
+      <div class="gallery-grid">
+        {photos.map((photo, i) => (
+          <a class="gallery-thumb" href={photo.src} data-gallery-photo aria-label={'View photograph ' + (i + 1) + ': ' + photo.alt}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+          </a>
+        ))}
+      </div>
+      <dialog class="gallery-dialog" aria-labelledby={id + '-viewer-title'}>
+        <div class="gallery-viewer">
+          <div class="gallery-toolbar">
+            <h3 id={id + '-viewer-title'}>{title}</h3>
+            <span class="gallery-count" data-gallery-count aria-live="polite"></span>
+            <button type="button" data-gallery-close aria-label="Close photo viewer" autofocus>×</button>
+          </div>
+          <div class="gallery-stage" data-gallery-stage>
+            <button type="button" class="gallery-prev" data-gallery-prev aria-label="Previous photograph" hidden={photos.length < 2}>‹</button>
+            <img data-gallery-image alt="" />
+            <button type="button" class="gallery-next" data-gallery-next aria-label="Next photograph" hidden={photos.length < 2}>›</button>
+          </div>
+          <p class="gallery-description" data-gallery-caption></p>
+        </div>
+      </dialog>
+    </>
+  ) : <p>Photographs will appear here when the approved collection is synchronized.</p>}
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-photo-gallery]').forEach(root => {
+    const dialog = root.querySelector<HTMLDialogElement>('dialog');
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-gallery-photo]'));
+    const image = root.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const caption = root.querySelector<HTMLElement>('[data-gallery-caption]');
+    const count = root.querySelector<HTMLElement>('[data-gallery-count]');
+    const close = root.querySelector<HTMLButtonElement>('[data-gallery-close]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    const stage = root.querySelector<HTMLElement>('[data-gallery-stage]');
+    if (!dialog || typeof dialog.showModal !== 'function' || !links.length || !image || !caption || !count || !close || !prev || !next || !stage) return;
+    let index = 0;
+    let trigger: HTMLAnchorElement | undefined;
+    let touch: {x: number; y: number} | undefined;
+    function show(i: number) {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      const alt = link.querySelector('img')?.alt || '';
+      image!.src = link.href;
+      image!.alt = alt;
+      caption!.textContent = alt;
+      count!.textContent = (index + 1) + ' / ' + links.length;
+    }
+    links.forEach((link, i) => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      trigger = link;
+      show(i);
+      dialog.showModal();
+      close.focus();
+    }));
+    close.addEventListener('click', () => dialog.close());
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { touch = undefined; trigger?.focus(); });
+    stage.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1 || (event.target instanceof Element && event.target.closest('button'))) { touch = undefined; return; }
+      touch = {x: event.touches[0].clientX, y: event.touches[0].clientY};
+    }, {passive: true});
+    stage.addEventListener('touchend', event => {
+      if (!touch || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touch.x;
+      const dy = event.changedTouches[0].clientY - touch.y;
+      touch = undefined;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+    }, {passive: true});
+    stage.addEventListener('touchcancel', () => { touch = undefined; });
+  });
+</script>

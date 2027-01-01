@@ -60,6 +60,11 @@
 
 - Added shared site header and footer in BaseLayout, active navigation links, accessible responsive menu, About Us dropdown (About Weller and Our History), and draft routes for all agreed sections. Give Online is a placeholder until the existing provider is confirmed. Existing homepage and calendar content retained. Local build and visual testing pending.
 
+## Worship page and galleries
+
+- Added Worship page with regular 8:30 AM traditional and 10:30 AM contemporary services, address, calendar link, public YouTube/Facebook links and click-to-call sermon number. Sources: existing homepage and Baltimore-Washington Conference online worship directory; verify current social destinations before launch.
+- Added reusable manifest-driven PhotoGallery with lazy-loaded thumbnails, native modal dialog, contained full-image viewing, keyboard arrows/Escape, swipe navigation and focus restoration. Existing approved media stays local, no new dependencies. Homepage Life at Weller titles link to their respective pages. Local build, mobile and social link testing pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

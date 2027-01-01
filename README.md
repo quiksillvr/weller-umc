@@ -89,4 +89,8 @@ Each event on both pages has two compact, keyboard-accessible calendar icon link
 
 Test calendar link and iCalendar generation with `node --test tests/calendar.test.mjs`.
 
+## Worship and photo galleries
+
+The Worship page uses the shared layout and links to the regular services calendar, YouTube, Facebook and sermon-by-phone. The reusable PhotoGallery component reads all photos from the specified approved collection's existing manifest, preserving its order. Select a thumbnail to open a native modal viewer; use arrow buttons, keyboard arrows or horizontal swipes to navigate, and Escape or Close to exit. Without JavaScript, thumbnail links open the image directly. Photos remain in the ignored approved-media directory. No new dependency or API configuration is needed.
+
 See PROJECT_STATUS.md for decisions and remaining work.
