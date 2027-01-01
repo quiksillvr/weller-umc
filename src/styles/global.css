@@ -259,3 +259,7 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
   .fellowship-page { padding-block: 2rem 3rem; }
   .fellowship-activities { grid-template-columns: 1fr; }
 }
+
+/* Outreach partner links */
+.mission-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-top: .5rem; color: var(--royal-purple); font-weight: 650; }
+.mission-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

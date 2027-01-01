@@ -67,6 +67,8 @@
 
 - Owner visually approved Worship. Added Fellowship page with activity examples from existing public church information and reusable manifest-driven gallery for the 44-photo Fellowship collection. Links to Facebook Events (WellerUMC page handle from church publications; exact Events tab needs manual verification) and synchronized church calendar instead of a Facebook feed, as requested. No new API or credentials. Local build and visual test pending.
 
+- Owner visually approved Fellowship. Added Outreach page with Thurmont Food Bank, Care Team, Mission Central and Operation Christmas Child, based on the existing site’s mission and ministry navigation and accessible Food Bank, Mission Central and Thurmont Ministerium pages. Care Team and Operation Christmas Child details should be confirmed with church staff; no schedules or individual contacts assumed. Includes existing contact route, Facebook Events, church calendar and all approved Outreach photos through PhotoGallery. Contact page remains a draft. Local visual/build test pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
