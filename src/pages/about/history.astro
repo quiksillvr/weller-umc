@@ -1,4 +1,83 @@
 ---
-import InteriorLayout from '../../layouts/InteriorLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sources = [
+  { id: 'church', name: 'Weller UMC — Our History (original website)', url: 'https://wellerchurch.com/about/our-history/' },
+  { id: 'wireman', name: 'George Wireman, Gateway to the Mountains, chapter 10', url: 'https://www.emmitsburg.net/history_t/archives/gateway/chapter10.htm' },
+  { id: 'society', name: 'Thurmont Historical Society — History Timeline', url: 'https://www.thurmonthistoricalsociety.org/explore/timeline/' },
+  { id: 'banner', name: 'Nancy Rice, Weller History Committee — Some Thurmont Weller Church History', url: 'https://thecatoctinbanner.com/some-thurmont-weller-church-history/' },
+  { id: 'umc', name: 'United Methodist Church — Quest for Unity (1945–1968)', url: 'https://www.umc.org/en/content/movement-toward-union' },
+];
+const milestones = [
+  { year: '1760–1765', title: 'Roots of faith', text: 'Early church histories associate the Weller brothers with the preaching of Philip William Otterbein in Frederick. Worship gatherings preceded the construction of the church.', refs: ['wireman'] },
+  { year: '1830', title: 'A church on the hill', text: 'Jacob Weller, a blacksmith, contributed land for a church and cemetery in Mechanicstown. The cornerstone was laid in October; it was the first church built within the town limits.', refs: ['wireman', 'society', 'church'] },
+  { year: '1831', title: 'A house of worship', text: 'The congregation dedicated its church on December 11, 1831, beginning a long tradition of worship in this building.', refs: ['wireman'] },
+  { year: 'c. 1880', title: 'Renewing the building', text: 'The congregation undertook early improvements during the ministry of the Rev. J. D. Freed.', refs: ['wireman'] },
+  { year: '1915', title: 'Room to grow', text: 'An extension of twenty feet, a new tower entrance and memorial windows accommodated the growing church.', refs: ['wireman', 'church'] },
+  { year: '1929–1930s', title: 'Making room for fellowship', text: 'Members helped excavate the basement for Sunday School and social gatherings. Revival meetings also brought worshippers together during the Depression.', refs: ['wireman', 'church'] },
+  { year: '1943', title: 'A renewed sanctuary', text: 'Improvements included the altar, chancel and furnishings.', refs: ['wireman'] },
+  { year: '1946', title: 'A new denominational chapter', text: 'On November 16, the United Brethren in Christ and Evangelical churches united as the Evangelical United Brethren Church.', refs: ['umc'] },
+  { year: '1957', title: 'Growing in Christian education', text: 'The educational building was dedicated in February, creating more space for Christian education and church life.', refs: ['wireman'] },
+  { year: '1961', title: 'A piece of Thurmont in the tower', text: 'Longtime member Richard Creager recalled that stones salvaged from the demolished Stoner House were used to rebuild the upper part of Weller’s bell tower.', refs: ['banner'] },
+  { year: '1965', title: 'A familiar landmark', text: 'A white steeple was added to the tower, becoming a visible landmark above Thurmont.', refs: ['wireman'] },
+  { year: '1968', title: 'Weller United Methodist Church', text: 'The Evangelical United Brethren Church and The Methodist Church merged to form The United Methodist Church.', refs: ['umc', 'church'] },
+  { year: '1977', title: 'A presidential visit', text: 'On May 15, President Jimmy Carter and his family attended worship at Weller during a visit to Camp David.', refs: ['church'], featured: true },
+  { year: '1990s', title: 'Faith in the community', text: 'Weller worked with nearby churches against racial prejudice. Later in the decade, the church acquired additional space for education and youth activities.', refs: ['church'] },
+  { year: 'Today', title: 'Continuing the story', text: 'Through worship, fellowship and service, Weller continues to share the love of Christ with the community.', refs: ['church'] },
+];
+const trustees = ['Jacob Weller, B.S. (Blacksmith)', 'George Stokes', 'Henry Kemp', 'Frederick Rider', 'Jacob Martin'];
 ---
-<InteriorLayout title="Our History" intro="Explore Weller's history and heritage." links={[]} />
+<BaseLayout title="Our History | Weller United Methodist Church">
+  <main id="main" class="wrap history-page">
+    <section class="history-intro">
+      <p class="eyebrow">Rooted in faith since 1830</p>
+      <h1>Our History</h1>
+      <p class="intro">Nearly two centuries of faith, fellowship and service in Thurmont, Maryland. Discover the people, places and moments that have shaped Weller United Methodist Church.</p>
+      <div class="history-year-mark" aria-label="Established in 1830"><span>EST.</span><strong>1830</strong><span>THURMONT · MARYLAND</span></div>
+    </section>
+    <section class="history-founders" aria-labelledby="founders-heading">
+      <div>
+        <p class="eyebrow">Our beginnings</p>
+        <h2 id="founders-heading">A place for generations</h2>
+        <p>Weller takes its name from the local Weller family. In the town then known as Mechanicstown, the congregation established a permanent place of worship on donated land. The original trustees also made provision for a burial ground.</p>
+        <p><a href={base + 'cemetery/'}>Explore Weller Cemetery →</a></p>
+      </div>
+      <aside class="history-trustees" aria-labelledby="trustees-heading">
+        <h3 id="trustees-heading">The founding trustees</h3>
+        <p class="eyebrow">Signers of the 1830 constitution</p>
+        <ul>{trustees.map(name => <li>{name}</li>)}</ul>
+        <a href="#source-wireman">Read the historical account</a>
+      </aside>
+    </section>
+    <section class="history-timeline-section" aria-labelledby="timeline-heading">
+      <p class="eyebrow">Through the years</p>
+      <h2 id="timeline-heading">Our story in time</h2>
+      <ol class="history-timeline">
+        {milestones.map(m => (
+          <li class:list={['timeline-entry', { 'timeline-featured': m.featured }]}>
+            <article class="timeline-card">
+              <p class="timeline-year">{m.year}</p>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+              <p class="timeline-sources">{m.refs.map((ref, i) => <a href={'#source-' + ref} aria-label={'Source: ' + sources.find(source => source.id === ref)?.name}>{i === 0 ? 'Source' : ' · Source'} {sources.findIndex(source => source.id === ref) + 1}</a>)}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <PhotoGallery collection="history" title="Weller through the years" />
+    <section class="history-bicentennial" aria-labelledby="bicentennial-heading">
+      <p class="eyebrow">Looking ahead</p>
+      <h2 id="bicentennial-heading">200 years in 2030</h2>
+      <p>As our bicentennial approaches, help us preserve Weller's heritage. If you have historical photographs, documents or memories to share, please get in touch with the church. Tell us the date, people and story if known, and whether we have your permission to publish.</p>
+      <a class="button light" href={base + 'contact/'}>Share your memories →</a>
+    </section>
+    <section class="history-references" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Discover more</h2>
+      <p>Our timeline draws on the following historical accounts and church records.</p>
+      <ol>{sources.map(source => <li id={'source-' + source.id}><a href={source.url}>{source.name}</a></li>)}</ol>
+      <p><a href="https://www.thurmonthistoricalsociety.org/gallery/">Thurmont Historical Society photo gallery</a></p>
+    </section>
+  </main>
+</BaseLayout>

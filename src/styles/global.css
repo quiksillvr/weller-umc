@@ -263,3 +263,44 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
 /* Outreach partner links */
 .mission-link { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; margin-top: .5rem; color: var(--royal-purple); font-weight: 650; }
 .mission-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* About Weller and historical timeline */
+.history-page { padding-block: 3rem 4.5rem; }
+.history-intro { position: relative; padding-bottom: 2rem; border-bottom: 1px solid #e5d9c4; }
+.history-intro h1 { font-size: clamp(2.8rem,6vw,5rem); }
+.history-intro .intro { max-width: 48rem; }
+.history-year-mark { display: inline-flex; flex-direction: column; align-items: center; gap: .15rem; padding: .8rem 1.5rem; margin-top: .6rem; border-block: 1px solid var(--gold); color: var(--royal-purple); }
+.history-year-mark span { font-size: .7rem; letter-spacing: .12em; font-weight: 700; }
+.history-year-mark strong { font: 400 3rem/1.15 Georgia,serif; }
+.history-founders, .about-welcome { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding-block: 2.5rem; }
+.history-founders a, .history-references a { color: var(--royal-purple); }
+.history-trustees { text-align: center; border: 1px solid #d5aa59; border-radius: 1rem; background: var(--white); padding: 1.5rem; }
+.history-trustees ul { list-style: none; padding: 1rem 0; margin: 0 0 .8rem; border-block: 1px solid #e5d9c4; }
+.history-trustees li { padding: .25rem 0; }
+.history-timeline-section { padding-top: 2rem; border-top: 1px solid #e5d9c4; }
+.history-timeline { position: relative; list-style: none; padding: .75rem 0; margin: 2rem 0 0; display: grid; gap: 1.3rem; }
+.history-timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--gold); }
+.timeline-entry { position: relative; width: 50%; padding-right: 1.8rem; }
+.timeline-entry:nth-child(even) { justify-self: end; padding-right: 0; padding-left: 1.8rem; }
+.timeline-entry::before { content: ''; position: absolute; top: 1.6rem; right: 0; width: 12px; height: 12px; border: 3px solid var(--gold); border-radius: 50%; background: var(--royal-purple); transform: translateX(50%); box-sizing: content-box; }
+.timeline-entry:nth-child(even)::before { left: 0; right: auto; transform: translateX(-50%); }
+.timeline-card { padding: 1.3rem 1.5rem; background: var(--white); border: 1px solid #e5d9c4; border-radius: .85rem; }
+.timeline-year { color: var(--royal-purple); font: 500 1.9rem/1.2 Georgia,serif; margin: 0 0 .5rem; }
+.timeline-card h3 { margin-bottom: .45rem; }
+.timeline-card > p:not(.timeline-year) { margin: .5rem 0 0; }
+.timeline-featured .timeline-card { background: #f0dfb5; border-color: var(--gold); }
+.timeline-sources { font-size: .75rem; color: var(--royal-purple); }
+.history-bicentennial { background: var(--royal-purple); color: white; border-radius: 1rem; padding: clamp(1.5rem,4vw,3rem); margin-top: 3rem; }
+.history-bicentennial h2, .history-bicentennial .eyebrow { color: white; }
+.history-bicentennial p { max-width: 50rem; }
+.history-bicentennial a:focus-visible { outline-color: white; }
+.history-references { margin-top: 3rem; }
+.history-references li { padding-block: .35rem; overflow-wrap: anywhere; }
+.about-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+@media(max-width: 760px) {
+  .history-page { padding-block: 2rem 3rem; }
+  .history-founders, .about-welcome, .about-links { grid-template-columns: 1fr; gap: 1rem; }
+  .history-timeline::before { left: 9px; }
+  .timeline-entry, .timeline-entry:nth-child(even) { width: 100%; padding: 0 0 0 2rem; justify-self: stretch; }
+  .timeline-entry::before, .timeline-entry:nth-child(even)::before { left: 9px; right: auto; transform: translateX(-50%); }
+}

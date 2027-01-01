@@ -69,6 +69,8 @@
 
 - Owner visually approved Fellowship. Added Outreach page with Thurmont Food Bank, Care Team, Mission Central and Operation Christmas Child, based on the existing site’s mission and ministry navigation and accessible Food Bank, Mission Central and Thurmont Ministerium pages. Care Team and Operation Christmas Child details should be confirmed with church staff; no schedules or individual contacts assumed. Includes existing contact route, Facebook Events, church calendar and all approved Outreach photos through PhotoGallery. Contact page remains a draft. Local visual/build test pending.
 
+- Owner visually approved Outreach. Added About Weller and Our History pages; responsive alternating timeline with mobile single-column layout, founding trustees, 1977 presidential visit highlight, source links, 2030 bicentennial invitation and optional History photo sync/gallery. Sources: Weller's old website, George Wireman chapter 10, Thurmont Historical Society, Nancy Rice's Catoctin Banner article and official UMC denominational history. Use 1946 for the national EUB merger, not 1947 as listed on the old website. The first burial's identity is disputed between the church account and Wireman; omitted until records confirm. No external photographs copied. Timeline-to-photo mapping deferred until dates and permissions are known. History folder ID and local build/visual verification pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

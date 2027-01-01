@@ -1,4 +1,41 @@
 ---
-import InteriorLayout from '../../layouts/InteriorLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChurchPhoto from '../../components/ChurchPhoto.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const sections = [
+  {title: 'Worship together', text: 'Grow in faith through worship, prayer and reflection.', path: 'worship/'},
+  {title: 'Find your community', text: 'Share life, build friendships and grow together.', path: 'fellowship/'},
+  {title: 'Serve with love', text: 'Care for our neighbors in Thurmont and beyond.', path: 'outreach/'},
+];
 ---
-<InteriorLayout title="About Weller" intro="Get to know our church community in Thurmont, Maryland." links={[{"label":"Our History","path":"about/history/"}]} />
+<BaseLayout title="About Weller | Weller United Methodist Church">
+  <main id="main" class="wrap history-page">
+    <section class="history-intro">
+      <p class="eyebrow">The church on the hill</p>
+      <h1>About Weller</h1>
+      <p class="intro">A welcoming community of Christ-followers in Thurmont, Maryland, seeking to love God and our neighbors. We believe God's grace offers forgiveness, hope and a new beginning through Jesus Christ.</p>
+    </section>
+    <section class="about-welcome" aria-labelledby="welcome-heading">
+      <div>
+        <h2 id="welcome-heading">There's a place for you here.</h2>
+        <p>We are people learning to follow Jesus together. Whether you are exploring faith for the first time, returning to church or looking for a community to call home, you are welcome at Weller.</p>
+        <p>Our faith finds expression in prayer, worship, learning and service. We are part of The United Methodist Church.</p>
+        <a class="button" href={base + 'worship/'}>Join us for worship →</a>
+      </div>
+      <ChurchPhoto file="worship.webp" collection="worship" alt="Our Weller church community" placeholder="Church photography to come" className="lavender" />
+    </section>
+    <section class="worship-section" aria-labelledby="faith-heading">
+      <p class="eyebrow">Faith · Fellowship · Family</p>
+      <h2 id="faith-heading">Life at Weller</h2>
+      <div class="about-links">
+        {sections.map((section, i) => <article class:list={['fellowship-activity', i === 1 ? 'gold' : 'lavender']}><h3>{section.title}</h3><p>{section.text}</p><a class="mission-link" href={base + section.path}>Explore {section.path.slice(0,-1)} →</a></article>)}
+      </div>
+    </section>
+    <section class="history-bicentennial" aria-labelledby="heritage-heading">
+      <p class="eyebrow">Established 1830</p>
+      <h2 id="heritage-heading">Rooted in history, looking forward</h2>
+      <p>For generations, Weller has been a spiritual home for people in and around Thurmont. Discover how our church grew from its United Brethren roots to the community we share today.</p>
+      <a class="button light" href={base + 'about/history/'}>Explore our history →</a>
+    </section>
+  </main>
+</BaseLayout>

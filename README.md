@@ -93,4 +93,8 @@ Test calendar link and iCalendar generation with `node --test tests/calendar.tes
 
 The Worship page uses the shared layout and links to the regular services calendar, YouTube, Facebook and sermon-by-phone. The reusable PhotoGallery component reads all photos from the specified approved collection's existing manifest, preserving its order. Select a thumbnail to open a native modal viewer; use arrow buttons, keyboard arrows or horizontal swipes to navigate, and Escape or Close to exit. Without JavaScript, thumbnail links open the image directly. Photos remain in the ignored approved-media directory. No new dependency or API configuration is needed.
 
+## About and History
+
+The About page introduces Weller's faith and community. The History page includes a responsive historical timeline, source links, founding trustees, a bicentennial invitation and the existing reusable PhotoGallery. Set GOOGLE_DRIVE_HISTORY_FOLDER_ID in the ignored .env to the approved History folder and run npm run sync:drive -- --collection history. With no manifest the gallery displays an empty-state message. Photos use natural filename order, so use chronological prefixes and descriptive filenames or Drive descriptions. Obtain permission for archival photos before sharing. The optional collection is skipped if unconfigured; existing photo collections are unchanged. Timeline images may be matched to milestones later once dates and permissions are verified.
+
 See PROJECT_STATUS.md for decisions and remaining work.

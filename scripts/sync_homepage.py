@@ -31,7 +31,7 @@ FORMATS = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif",
            "image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence"}
 MAX_BYTES = 60 * 1024 * 1024
 VERSION = 1
-COLLECTIONS = ("homepage", "worship", "fellowship", "outreach")
+COLLECTIONS = ("homepage", "worship", "fellowship", "outreach", "history")
 Image.MAX_IMAGE_PIXELS = 50_000_000
 
 
