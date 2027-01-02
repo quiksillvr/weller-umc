@@ -85,6 +85,8 @@
 
 - Owner visually approved footer. Added page-specific SEO metadata for 11 HTML routes, Open Graph/X metadata, opt-in canonical URLs, production Church structured data, static sitemap and robots endpoints, and optional 1200x630 social-photo preparation script using existing Pillow. Production domain assumed to remain https://wellerchurch.com/. Staging and dev remain noindex by default; production opt-in requires PUBLIC_SITE_INDEXABLE=true at build and dev cannot enable it. No launch, Search Console submission, indexing or hosting changes performed. Choose approved social photo and carry it into deployment; test generated HTML, image rendering and sitemap locally; after launch verify social previews and legacy redirects. Added Node tests; full local build/test pending.
 
+- Owner confirmed all seven Node tests passed and successful static build of 11 pages with 30 calendar downloads; generated social-share.jpg from approved homepage photo and verified appearance. Added optional homepage announcement above hero with dedicated Drive file ID, Google Doc/plain-text input, trimmed blank hides banner, escaped text, atomic ignored cache, dry run, failure retention and tests. No Drive file created or public sharing changed. Local Drive export and build tests pending; configure announcement sync and fast/manual deployment plus failure alerts and caching checks before relying on this for emergencies. No live changes.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

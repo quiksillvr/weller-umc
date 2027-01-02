@@ -1,0 +1,24 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+const cache = join(process.cwd(), '.cache', 'weller-announcement', 'message.json');
+let message = '';
+if (existsSync(cache)) {
+  const data = JSON.parse(readFileSync(cache, 'utf8'));
+  if (data.version !== 1 || typeof data.message !== 'string' || data.message.length > 4000) {
+    throw new Error('Invalid announcement cache');
+  }
+  message = data.message.trim();
+}
+---
+{message && (
+  <section class="wrap church-announcement" aria-labelledby="announcement-heading">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 3.9 2.5 17.5a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>
+    </svg>
+    <div>
+      <h2 id="announcement-heading">Important announcement</h2>
+      <p>{message}</p>
+    </div>
+  </section>
+)}

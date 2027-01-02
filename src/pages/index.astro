@@ -4,6 +4,7 @@ import ChurchPhoto from '../components/ChurchPhoto.astro';
 import HeroSlideshow from '../components/HeroSlideshow.astro';
 import UpcomingEvents from '../components/UpcomingEvents.astro';
 import FacebookFeed from '../components/FacebookFeed.astro';
+import Announcement from '../components/Announcement.astro';
 const stories = [
   { title: 'Worship together', text: 'A place to connect, reflect and grow in faith.', className: 'lavender', file: 'worship.webp', collection: 'worship' as const, alt: 'Worship at Weller' },
   { title: 'Find your community', text: 'Share fellowship and make new memories.', className: 'gold', file: 'fellowship.webp', collection: 'fellowship' as const, alt: 'Fellowship at Weller' },
@@ -12,6 +13,7 @@ const stories = [
 ---
 <BaseLayout>
   <main id="main">
+    <Announcement />
     <section id="welcome" class="hero wrap">
       <div class="hero-copy">
         <p class="eyebrow">Faith · Fellowship · Family</p>

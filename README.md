@@ -125,4 +125,12 @@ Choose a church-approved landscape photo and run python3 scripts/prepare_social_
 
 Run node --test tests/seo.test.mjs and npm run build. Inspect dist/index.html, dist/robots.txt and dist/sitemap.xml. Keep the indexing flag false until approved launch.
 
+## Homepage announcement
+
+Create a dedicated Google Doc named Website Announcement (or UTF-8 announcement.txt) in the approved website Drive folders. Leave the document body empty when no announcement is needed; the file title is not published. Share with anyone with the link as Viewer, and give Editor access only to authorized staff. Add the file ID (not folder ID) to GOOGLE_DRIVE_ANNOUNCEMENT_FILE_ID in .env. Keep this ID stable; edit the original file rather than replacing it. Use the existing Drive API key. Google Doc export with the existing key must be tested; a plain-text file is the fallback if export is restricted.
+
+Run npm run sync:announcement -- --dry-run, then npm run sync:announcement. Rebuild or restart Astro. Nonblank text appears above the homepage hero; empty or whitespace-only text hides it entirely. Text is escaped, line breaks are preserved, and the message is limited to 2000 characters. The ignored cache is .cache/weller-announcement/message.json. Failed synchronization returns a nonzero exit and retains the previous cache: stop deployment on failure and notify the webmaster rather than assume the announcement was cleared. No credentials or announcement content are committed.
+
+Emergency publication is NOT instant: the production site is static. Before relying on this for weather closures, configure a frequent announcement sync/rebuild/deploy (target five minutes, plus processing time), a manual immediate publish workflow, failure alerts, and check hosting/CDN caching. Verify a live test message and its removal. Include the exact service date in closure announcements, clear the document when the announcement ends, and also use established church notification channels such as Facebook. Keep private information out of the announcement file.
+
 See PROJECT_STATUS.md for decisions and remaining work.

@@ -391,3 +391,10 @@ html:has(.gallery-dialog[open]) { overflow: hidden; }
 @media (max-width: 520px) { .site-footer-grid { grid-template-columns: minmax(0,1fr); padding-block: 2rem; } .footer-bottom { justify-content: center; text-align: center; } .footer-nav li a, .footer-contact li a { padding-block: .65rem; } }
 .newsletter-year summary:focus-visible { outline: 3px solid var(--royal-purple); outline-offset: 3px; border-radius: .5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Important homepage announcement: no space is reserved when empty. */
+.church-announcement { margin-top: 1.5rem; display: flex; align-items: flex-start; gap: .9rem; padding: clamp(1rem,3vw,1.5rem); border: 1px solid #d5aa59; border-left: .4rem solid #a15c17; border-radius: .75rem; background: #fff1d0; color: #482c12; }
+.church-announcement svg { flex-shrink: 0; margin-top: .15rem; color: #8a4810; }
+.church-announcement > div { min-width: 0; }
+.church-announcement h2 { font: 750 1.15rem/1.4 system-ui,sans-serif; letter-spacing: 0; color: #482c12; margin: 0 0 .4rem; }
+.church-announcement p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.05rem; }
