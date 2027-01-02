@@ -87,6 +87,8 @@
 
 - Owner confirmed all seven Node tests passed and successful static build of 11 pages with 30 calendar downloads; generated social-share.jpg from approved homepage photo and verified appearance. Added optional homepage announcement above hero with dedicated Drive file ID, Google Doc/plain-text input, trimmed blank hides banner, escaped text, atomic ignored cache, dry run, failure retention and tests. No Drive file created or public sharing changed. Local Drive export and build tests pending; configure announcement sync and fast/manual deployment plus failure alerts and caching checks before relying on this for emergencies. No live changes.
 
+- Owner confirmed announcement works locally and approved target sync intervals: announcement every minute and other Drive/Calendar content every five minutes; scheduled deployment, change detection, locking and alerts still pending hosting setup. Added offline Python dist validator, npm run validate, npm run build:checked and fixture tests. Checks 11 expected pages, HTML internal links/assets/anchors, ARIA references, image alt presence, iframe title, metadata, calendar files, robots and sitemap; external links not fetched. Known legacy history references warn on staging and block production until migrated. No live deployment. Local fixture and generated-site validation pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.
