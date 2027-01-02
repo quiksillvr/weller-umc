@@ -88,7 +88,7 @@ if (!synced && !photos.length && legacy) photos.push({ src: legacy, alt: 'The We
         play.setAttribute('aria-label', 'Pause automatic slideshow');
       }
       if (count) count.setAttribute('aria-live', 'off');
-      timer = window.setInterval(() => show(index + 1), 7000);
+      timer = window.setInterval(() => show(index + 1), 3000);
     }
     root.querySelector('[data-prev]')?.addEventListener('click', () => { stop(); show(index - 1); });
     root.querySelector('[data-next]')?.addEventListener('click', () => { stop(); show(index + 1); });
