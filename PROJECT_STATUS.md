@@ -89,6 +89,8 @@
 
 - Owner confirmed announcement works locally and approved target sync intervals: announcement every minute and other Drive/Calendar content every five minutes; scheduled deployment, change detection, locking and alerts still pending hosting setup. Added offline Python dist validator, npm run validate, npm run build:checked and fixture tests. Checks 11 expected pages, HTML internal links/assets/anchors, ARIA references, image alt presence, iframe title, metadata, calendar files, robots and sitemap; external links not fetched. Known legacy history references warn on staging and block production until migrated. No live deployment. Local fixture and generated-site validation pending.
 
+- Owner created dedicated DreamHost staging site and confirmed HTTPS/SSH and staging validation (11 pages, 635 references, zero errors, two expected legacy warnings), then manually deployed and removed reviewer authentication. Added guarded GitHub Actions staging workflow, trusted action commit pins, environment setup utility, SSH host pinning, test/sync/build/validation, staged-file-only rsync mirror, and public noindex smoke test. The workflow targets staging exclusively and is off until STAGING_SYNC_ENABLED is true. No secrets installed or deployment run by assistant. Default branch main must contain workflow before scheduled/manual dispatch; first test via development branch push. GitHub five-minute schedules are best effort; one-minute emergency sync not implemented. Existing media restored from staging, History/Cemetery sync opt-in after approval, no public cache uploads. Setup, first run, failure handling and schedule activation pending.
+
 ## Next steps
 
 - [ ] Install dependencies locally, commit lockfile, run build and view homepage on desktop/mobile.

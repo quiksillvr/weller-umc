@@ -1,0 +1,112 @@
+name: Sync and deploy Weller staging
+on:
+  push:
+    branches:
+      - feature/initial-astro
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: weller-staging
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    if: ${{ github.repository == 'quiksillvr/weller-umc' && vars.STAGING_SYNC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging
+      url: https://wellerchurch.dreamhosters.com/
+    env:
+      PUBLIC_SITE_INDEXABLE: 'false'
+      STAGING_REMOTE: dh_syjg4k@iad1-shared-b7-45.dreamhost.com
+      STAGING_DIR: /home/dh_syjg4k/wellerchurch.dreamhosters.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install and test
+        run: |
+          npm ci
+          python3 -m pip install -r requirements-sync.txt
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Configure pinned SSH identity
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          umask 077
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/weller-staging"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/weller-known-hosts"
+          chmod 600 "$HOME/.ssh/weller-staging" "$HOME/.ssh/weller-known-hosts"
+          echo "RSYNC_RSH=ssh -i $HOME/.ssh/weller-staging -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/weller-known-hosts" >> "$GITHUB_ENV"
+      - name: Restore approved media from staging
+        run: |
+          set -eu
+          mkdir -p public/images/approved
+          rsync -rt --checksum --no-links "$STAGING_REMOTE:$STAGING_DIR/images/approved/" public/images/approved/
+          test -s public/images/approved/social-share.jpg
+          test -s public/images/approved/homepage/manifest.json
+      - name: Synchronize approved church content
+        env:
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+          GOOGLE_CALENDAR_API_KEY: ${{ secrets.GOOGLE_CALENDAR_API_KEY }}
+          GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID }}
+          GOOGLE_DRIVE_WORSHIP_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_WORSHIP_FOLDER_ID }}
+          GOOGLE_DRIVE_FELLOWSHIP_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_FELLOWSHIP_FOLDER_ID }}
+          GOOGLE_DRIVE_OUTREACH_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_OUTREACH_FOLDER_ID }}
+          GOOGLE_DRIVE_HISTORY_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_HISTORY_FOLDER_ID }}
+          GOOGLE_DRIVE_CEMETERY_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_CEMETERY_FOLDER_ID }}
+          GOOGLE_DRIVE_NEWSLETTERS_FOLDER_ID: ${{ vars.GOOGLE_DRIVE_NEWSLETTERS_FOLDER_ID }}
+          GOOGLE_DRIVE_ANNOUNCEMENT_FILE_ID: ${{ vars.GOOGLE_DRIVE_ANNOUNCEMENT_FILE_ID }}
+          GOOGLE_CALENDAR_ID: ${{ vars.GOOGLE_CALENDAR_ID }}
+        run: |
+          set -eu
+          for name in GOOGLE_DRIVE_API_KEY GOOGLE_CALENDAR_API_KEY GOOGLE_DRIVE_HOMEPAGE_FOLDER_ID GOOGLE_DRIVE_WORSHIP_FOLDER_ID GOOGLE_DRIVE_FELLOWSHIP_FOLDER_ID GOOGLE_DRIVE_OUTREACH_FOLDER_ID GOOGLE_DRIVE_NEWSLETTERS_FOLDER_ID GOOGLE_DRIVE_ANNOUNCEMENT_FILE_ID GOOGLE_CALENDAR_ID; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing staging configuration: $name"
+              exit 1
+            fi
+          done
+          npm run sync:drive
+          npm run sync:calendar
+          npm run sync:newsletters
+          # Do not echo the announcement body into public Actions logs.
+          npm run sync:announcement >/dev/null
+      - name: Build and validate staging
+        run: npm run build:checked
+      - name: Deploy validated static output to staging only
+        run: |
+          set -eu
+          test -s dist/index.html
+          test -s dist/images/approved/social-share.jpg
+          # Preserve host-managed hidden files, including optional access protection.
+          # Only the dedicated staging document root is mirrored.
+          rsync -rtz --checksum --delay-updates --delete-delay \
+            --exclude='/.*' \
+            dist/ "$STAGING_REMOTE:$STAGING_DIR/"
+      - name: Verify public staging responds
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 \
+            https://wellerchurch.dreamhosters.com/ -o "$RUNNER_TEMP/staging.html"
+          grep -q 'noindex, nofollow' "$RUNNER_TEMP/staging.html"
+      - name: Remove SSH identity
+        if: always()
+        run: rm -f "$HOME/.ssh/weller-staging" "$HOME/.ssh/weller-known-hosts"
